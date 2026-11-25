@@ -1,0 +1,10 @@
+{
+    "yaml.schemas": {
+        "https://spec.openapis.org/oas/3.0/schema/2024-10-18#/definitions/PathItem": [
+            "openapi/paths/*.yml"
+        ],
+        "https://spec.openapis.org/oas/3.0/schema/2024-10-18#/definitions/Schema": [
+            "openapi/components/schemas/*.yml"
+        ]
+    }
+}

@@ -1,0 +1,6 @@
+openapi: 3.0.3
+info:
+  title: Selfcloud Provisioning Dashboard API
+  description: API for a cloud provisioning dashboard.
+  version: 0.1.0
+paths: {}
