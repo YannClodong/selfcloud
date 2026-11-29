@@ -3,4 +3,45 @@ info:
   title: Selfcloud Provisioning Dashboard API
   description: API for a cloud provisioning dashboard.
   version: 0.1.0
-paths: {}
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/organizations:
+    $ref: "./paths/api@organizations.yml"
+  /api/projects:
+    $ref: "./paths/api@projects.yml"
+  /api/projects/{projectId}/cloudfunctions: 
+    $ref: "./paths/api@projects@{projectId}/cloudfunctions.yml"
+  /api/users:
+    $ref: "./paths/api@users.yml"
+  /api/users/{userId}/organization:
+    $ref: "./paths/api@users@{userId}@organization.yml"
+components:
+  requestBodies:
+    Forbidden_CreateOrganization:
+      $ref: "./components/responses/Forbidden_CreateOrganization.yml"
+    Forbidden_ListOrganizations:
+      $ref: "./components/responses/Forbidden_ListOrganizations.yml"
+    Forbidden_ListProjects:
+      $ref: "./components/responses/Forbidden_ListProjects.yml"
+    Forbidden_CreateProject:
+      $ref: "./components/responses/Forbidden_CreateProject.yml"
+  schemas:
+    Session:
+      $ref: "./components/schemas/Session.yml"
+    ApiError:
+      $ref: "./components/schemas/ApiError.yml"
+    Create_CloudFunction:
+      $ref: "./components/schemas/Create_CloudFunction.yml"
+    Create_Project:
+      $ref: "./components/schemas/Create_Project.yml"
+    Create_Organization:
+      $ref: "./components/schemas/Create_Organization.yml"
+    CloudFunction:
+      $ref: "./components/schemas/CloudFunction.yml"
+    Organization:
+      $ref: "./components/schemas/Organization.yml"
+    Set_UserOrganization:
+      $ref: "./components/schemas/Set_UserOrganization.yml"
+    User:
+      $ref: "./components/schemas/User.yml"

@@ -1,0 +1,67 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Code: generate code",
+            "command": "go generate tools/tools.go",
+            "type": "shell",
+            "args": [],
+            "problemMatcher": [
+                "$go"
+            ],
+            "presentation": {
+                "reveal": "always"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Backend: start",
+            "type": "process",
+            "command": "go",
+            "args": [
+                "run",
+                ".",
+                "-config",
+                ".devcontainer/config.yaml"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always"
+            }
+        },
+        {
+            "label": "Database: migrate up",
+            "type": "process",
+            "command": "migrate",
+            "args": [
+                "-path",
+                "${workspaceFolder}/migrations",
+                "-database",
+                "postgres://selfcloud@postgres:5432/selfcloud?sslmode=disable",
+                "up"
+            ],
+            "problemMatcher": [],
+
+            "presentation": {
+                "reveal": "always"
+            }
+        },
+        {
+            "label": "Database: migrate down",
+            "type": "process",
+            "command": "migrate",
+            "args": [
+                "-path",
+                "${workspaceFolder}/migrations",
+                "-database",
+                "postgres://selfcloud@postgres:5432/selfcloud?sslmode=disable",
+                "down",
+                "1"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always"
+            }
+        }
+    ]
+}

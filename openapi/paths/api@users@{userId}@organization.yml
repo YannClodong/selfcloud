@@ -1,0 +1,36 @@
+get:
+  operationId: getUserOrganization
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Organization.yml'
+    '401':
+      description: Unauthorized
+    '404':
+      description: Not found
+    
+  deprecated: false
+
+put:
+  operationId: setUserOrganization
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Set_UserOrganization.yml'
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Organization.yml'
+    '401':
+      description: Unauthorized
+    '404':
+      description: Not found
+  deprecated: false

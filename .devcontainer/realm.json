@@ -1,0 +1,212 @@
+{
+  "realm": "selfcloud",
+  "enabled": true,
+  "sslRequired": "external",
+  "clients": [
+    {
+      "id": "019235cd-d73b-4702-89fd-28c0254a2a39",
+      "clientId": "selfcloud",
+      "clientAuthenticatorType": "client-secret",
+      "secret": "{{KC_CLIENT_SECRET}}",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/api/*"
+      ],
+      "webOrigins": [],
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "selfcloud-api",
+        "selfcloud:admin"
+      ],
+      "optionalClientScopes": [
+        "selfcloud:projects",
+        "selfcloud:organizations"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "profile",
+      "description": "OpenID Connect profile scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "preferred_username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "description": "OpenID Connect email scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "selfcloud-api",
+      "description": "Audience for the Selfcloud API",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "selfcloud-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "selfcloud-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "selfcloud:admin",
+      "name": "selfcloud:admin",
+      "description": "Scope for admin access",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocol": "openid-connect",
+      "protocolMappers": []
+    },
+    {
+      "id": "selfcloud:projects",
+      "name": "selfcloud:projects",
+      "description": "Scope for project access",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocol": "openid-connect",
+      "protocolMappers": []
+    },
+    {
+      "id": "selfcloud:organizations",
+      "name": "selfcloud:organizations",
+      "description": "Scope for organization access",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocol": "openid-connect",
+      "protocolMappers": []
+    }
+  ],
+  "users": [
+    {
+      "email": "test-user@gmail.com",
+      "username": "test-user",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "TESTPASSWORD"
+        }
+      ],
+      "enabled": true,
+      "emailVerified": true,
+      "lastName": "user",
+      "firstName": "test",
+      "clientRoles": {
+        "selfcloud": [
+          "selfcloud:admins"
+        ]
+      }
+    }
+  ],
+
+  "clientScopeMappings": {
+    "selfcloud": [
+      {
+        "clientScope": "selfcloud:admin",
+        "roles": [
+          "selfcloud:admins"
+        ]
+      },
+      {
+        "clientScope": "selfcloud:organizations",
+        "roles": [
+          "selfcloud:admins"
+        ]
+      },
+      {
+        "clientScope": "selfcloud:projects",
+        "roles": [
+          "selfcloud:admins"
+        ]
+      }
+    ]
+  },
+  "roles": {
+    "client": {
+      "selfcloud": [
+        {
+          "id": "selfcloud:admins",
+          "name": "selfcloud:admins",
+          "description": "Role for Selfcloud administrators",
+          "attributes": {},
+          "clientRole": true,
+          "composite": false,
+          "containerId": "019235cd-d73b-4702-89fd-28c0254a2a39"
+        }
+      ]
+    }
+  }
+}

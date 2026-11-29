@@ -1,0 +1,5 @@
+generator:
+  features:
+    disable:
+      - webhooks/client
+      - paths/client

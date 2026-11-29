@@ -1,0 +1,41 @@
+get:
+  operationId: listProjects
+  deprecated: false
+  parameters:
+    - name: all
+      in: query
+      required: false
+      schema:
+        type: boolean
+        default: false
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/Project.yml'
+    '403':
+      $ref: '../components/responses/Forbidden_ListProjects.yml'
+    
+
+post:
+  operationId: createProject
+  deprecated: false
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Create_Project.yml'
+  responses:
+    '201':
+      description: Created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Project.yml'
+    '403':
+      $ref: '../components/responses/Forbidden_CreateProject.yml'

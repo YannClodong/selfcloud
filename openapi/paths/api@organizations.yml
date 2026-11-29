@@ -1,0 +1,34 @@
+get:
+  operationId: listOrganizations
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/schemas/Organization.yml'
+    '403':
+      $ref: '../components/responses/Forbidden_ListOrganizations.yml'
+
+post:
+  operationId: createOrganization
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/Create_Organization.yml'
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Organization.yml'
+    '403':
+      $ref: '../components/responses/Forbidden_CreateOrganization.yml'
+              
+
+  deprecated: false

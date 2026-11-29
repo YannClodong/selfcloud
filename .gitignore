@@ -1,0 +1,5 @@
+.devcontainer/.env
+.devcontainer/realm.secret.json
+.devcontainer/keycloak-import/
+__debug_bin*
+openapi.bundle.yml

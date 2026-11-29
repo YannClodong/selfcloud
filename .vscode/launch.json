@@ -1,0 +1,53 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Backend: Launch backend",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/main.go",
+            "envFile": "${workspaceFolder}/.devcontainer/.env",
+            "args": [
+                "-config",
+                "${workspaceFolder}/.devcontainer/config.yaml"
+            ]
+        },
+        {
+            "name": "Database: migrate up 1",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "migrate",
+            "args": [
+                "-config",
+                "${workspaceFolder}/.devcontainer/config.yaml",
+                "migrate",
+                "up",
+                "1"
+            ]
+        },
+        {
+            "name": "Frontend: Start dev server",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/frontend",
+            "runtimeExecutable": "npm",
+            "env": {
+                "VITE_API_URL": "http://localhost:3000"
+            },
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+            "console": "integratedTerminal",
+        },
+        {
+            "name": "Frontend: Debug in Chrome",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5173/login",
+            "webRoot": "${workspaceFolder}/frontend"
+        }
+    ]
+}

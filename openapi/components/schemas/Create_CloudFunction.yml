@@ -4,6 +4,5 @@ properties:
     type: string
   description:
     type: string
-  image:
-    type: string
-    
+required:
+  - name

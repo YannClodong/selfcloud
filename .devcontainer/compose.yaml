@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/refs/heads/main/schema/compose-spec.json
+services:
+  router:
+    image: alpine
+    command: ["sleep", "infinity"]
+    ports:
+      - 127.0.0.1:8080:8080
+      - 127.0.0.1:8081:8081
+      - 127.0.0.1:5173:5173
+      - 127.0.0.1:3000:3000
+
+
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - router
+    network_mode: service:router
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run the devcontainer initialization first}
+      SELFCLOUD_COOKIE_KEY: ${SELFCLOUD_COOKIE_KEY:?Run the devcontainer initialization first}
+      SELFCLOUD_OIDC_CLIENT_SECRET: ${SELFCLOUD_OIDC_CLIENT_SECRET:?Run the devcontainer initialization first}
+      VITE_API_URL: ${VITE_API_URL:?Run the devcontainer initialization first}
+    volumes:
+      - ..:/workspaces/selfcloud:cached
+      - copilot-data:/home/vscode/.copilot
+      - vscode-user-data:/home/vscode/.vscode-server/data/User
+      - bash-history:/home/vscode/.bash-history
+    command: ["sleep", "infinity"]
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: selfcloud
+      POSTGRES_DB: selfcloud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the devcontainer initialization first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-keycloak.sql:/docker-entrypoint-initdb.d/00-keycloak.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U selfcloud -d selfcloud"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  adminer:
+    image: adminer:5
+    environment:
+      ADMINER_DEFAULT_SERVER: 127.0.0.1
+    depends_on:
+      - router
+    network_mode: service:router
+    command: [ "php", "-S", "[::]:8081", "-t", "/var/www/html" ]
+    # ports:
+    #   - "127.0.0.1:8081:8080"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.0
+    command: ["start-dev", "--import-realm"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      router: 
+        condition: service_started
+    # ports:
+    #   - "127.0.0.1:8080:8080"
+    network_mode: service:router
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: selfcloud
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Run the devcontainer initialization first}
+      KC_HOSTNAME: http://localhost:8080
+      KC_HTTP_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: devadmin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?Run the devcontainer initialization first}
+    volumes:
+      - ./keycloak-import:/opt/keycloak/data/import:ro
+
+volumes:
+  postgres-data:
+  copilot-data:
+  vscode-user-data:
+  bash-history:

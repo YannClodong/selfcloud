@@ -33,6 +33,9 @@ npm run dev
 ```
 
 Your application will be available at `http://localhost:5173`.
+The development server listens on all container interfaces so that the
+devcontainer's published port can reach it. Restart the server after changing
+the Vite configuration.
 
 ## Building for Production
 

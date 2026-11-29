@@ -6,9 +6,12 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import ChainProviders from "./state/contexts";
+import { ProjectProvider as ProjectContextProvider } from "./state/project.context";
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import AuthProvider from "./state/auth.context";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -42,7 +45,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  const providers = [
+    AuthProvider, 
+    ProjectContextProvider,
+  ];
+
+  return (
+    <ChainProviders providers={providers}>
+      <Outlet />
+    </ChainProviders>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

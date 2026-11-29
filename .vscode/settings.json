@@ -5,6 +5,28 @@
         ],
         "https://spec.openapis.org/oas/3.0/schema/2024-10-18#/definitions/Schema": [
             "openapi/components/schemas/*.yml"
+        ],
+        "https://spec.openapis.org/oas/3.0/schema/2024-10-18#/definitions/Response": [
+            "openapi/components/responses/*.yml"
         ]
-    }
+    },
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://spec.openapis.org/": true,
+        "https://json-schema.org/": true,
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://jirutka.github.io/": true
+    },
+    "json.schemas": [
+        {
+            "fileMatch": [
+                "${workspaceFolder}/.devcontainer/realm.json"
+            ],
+            "url": "https://jirutka.github.io/keycloak-json-schema/keycloak-realm-26.json"
+        }
+    ]
 }
