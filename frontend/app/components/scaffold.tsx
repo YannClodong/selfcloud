@@ -1,8 +1,10 @@
 import Navbar from "./navbar";
+import Container from "./container";
 
 type ScaffoldProps = {
     children: React.ReactNode
     toolbar?: React.ReactNode
+    noContainer?: boolean
 };
 
 export default function Scaffold(props: ScaffoldProps) {
@@ -18,7 +20,13 @@ export default function Scaffold(props: ScaffoldProps) {
                 </div>
             )}
             <div className="page flex flex-col">
-                {props.children}
+                {props.noContainer ? (
+                    props.children
+                ) : (
+                    <Container>
+                        {props.children}
+                    </Container>
+                )}
             </div>
         </main>
     </>

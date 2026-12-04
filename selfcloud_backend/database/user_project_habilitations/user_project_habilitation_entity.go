@@ -1,0 +1,5 @@
+package database_user_project_habilitations
+
+import database_users "github.com/YannClodong/selfcloud/selfcloud_backend/database/users"
+
+type UserProjectHabilitationEntity = database_users.UserProjectHabilitationEntity

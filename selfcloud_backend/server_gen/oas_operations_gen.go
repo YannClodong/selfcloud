@@ -7,9 +7,19 @@ type OperationName = string
 
 const (
 	CreateCloudFunctionOperation OperationName = "CreateCloudFunction"
+	CreateGraphNodeOperation     OperationName = "CreateGraphNode"
 	CreateOrganizationOperation  OperationName = "CreateOrganization"
 	CreateProjectOperation       OperationName = "CreateProject"
+	DeleteProjectOperation       OperationName = "DeleteProject"
+	GetGraphOperation            OperationName = "GetGraph"
+	GetGraphEventsOperation      OperationName = "GetGraphEvents"
+	GetOrganizationByIdOperation OperationName = "GetOrganizationById"
+	GetProjectByIdOperation      OperationName = "GetProjectById"
+	GetUserByIdOperation         OperationName = "GetUserById"
+	GetUserOrganizationOperation OperationName = "GetUserOrganization"
 	ListCloudFunctionsOperation  OperationName = "ListCloudFunctions"
 	ListOrganizationsOperation   OperationName = "ListOrganizations"
 	ListProjectsOperation        OperationName = "ListProjects"
+	ListUsersOperation           OperationName = "ListUsers"
+	SetUserOrganizationOperation OperationName = "SetUserOrganization"
 )

@@ -11,7 +11,13 @@ type Handler interface {
 	// CreateCloudFunction implements createCloudFunction operation.
 	//
 	// POST /api/projects/{projectId}/cloudfunctions
-	CreateCloudFunction(ctx context.Context, req *CreateCloudFunction, params CreateCloudFunctionParams) (*CloudFunction, error)
+	CreateCloudFunction(ctx context.Context, req *CreateCloudFunction, params CreateCloudFunctionParams) (CreateCloudFunctionRes, error)
+	// CreateGraphNode implements createGraphNode operation.
+	//
+	// Create a new node in the project graph.
+	//
+	// POST /api/projects/{projectId}/graph/nodes
+	CreateGraphNode(ctx context.Context, req *CreateGraphNode, params CreateGraphNodeParams) (CreateGraphNodeRes, error)
 	// CreateOrganization implements createOrganization operation.
 	//
 	// POST /api/organizations
@@ -20,18 +26,56 @@ type Handler interface {
 	//
 	// POST /api/projects
 	CreateProject(ctx context.Context, req *CreateProject) (CreateProjectRes, error)
+	// DeleteProject implements deleteProject operation.
+	//
+	// DELETE /api/projects/{projectId}
+	DeleteProject(ctx context.Context, params DeleteProjectParams) (DeleteProjectRes, error)
+	// GetGraph implements getGraph operation.
+	//
+	// GET /api/projects/{projectId}/graph
+	GetGraph(ctx context.Context, params GetGraphParams) (GetGraphRes, error)
+	// GetGraphEvents implements getGraphEvents operation.
+	//
+	// Get graph events for the project.
+	//
+	// GET /api/projects/{projectId}/graph/events
+	GetGraphEvents(ctx context.Context, params GetGraphEventsParams) (GetGraphEventsRes, error)
+	// GetOrganizationById implements getOrganizationById operation.
+	//
+	// GET /api/organizations/{orgId}
+	GetOrganizationById(ctx context.Context, params GetOrganizationByIdParams) (GetOrganizationByIdRes, error)
+	// GetProjectById implements getProjectById operation.
+	//
+	// GET /api/projects/{projectId}
+	GetProjectById(ctx context.Context, params GetProjectByIdParams) (GetProjectByIdRes, error)
+	// GetUserById implements getUserById operation.
+	//
+	// GET /api/users/{userId}
+	GetUserById(ctx context.Context, params GetUserByIdParams) (GetUserByIdRes, error)
+	// GetUserOrganization implements getUserOrganization operation.
+	//
+	// GET /api/users/{userId}/organization
+	GetUserOrganization(ctx context.Context, params GetUserOrganizationParams) (GetUserOrganizationRes, error)
 	// ListCloudFunctions implements listCloudFunctions operation.
 	//
 	// GET /api/projects/{projectId}/cloudfunctions
-	ListCloudFunctions(ctx context.Context, params ListCloudFunctionsParams) ([]CloudFunction, error)
+	ListCloudFunctions(ctx context.Context, params ListCloudFunctionsParams) (ListCloudFunctionsRes, error)
 	// ListOrganizations implements listOrganizations operation.
 	//
 	// GET /api/organizations
-	ListOrganizations(ctx context.Context) (ListOrganizationsRes, error)
+	ListOrganizations(ctx context.Context, params ListOrganizationsParams) (ListOrganizationsRes, error)
 	// ListProjects implements listProjects operation.
 	//
 	// GET /api/projects
 	ListProjects(ctx context.Context, params ListProjectsParams) (ListProjectsRes, error)
+	// ListUsers implements listUsers operation.
+	//
+	// GET /api/users
+	ListUsers(ctx context.Context, params ListUsersParams) (ListUsersRes, error)
+	// SetUserOrganization implements setUserOrganization operation.
+	//
+	// PUT /api/users/{userId}/organization
+	SetUserOrganization(ctx context.Context, req *SetUserOrganization, params SetUserOrganizationParams) (SetUserOrganizationRes, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

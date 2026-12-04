@@ -1,0 +1,5 @@
+description: User is not habilitated to delete project
+content:
+  application/json:
+    schema:
+      $ref: '../schemas/ApiError.yml'

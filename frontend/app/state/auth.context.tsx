@@ -34,7 +34,7 @@ function getGrantRequests(): GrantRequests {
             return {};
         }
         const now = Date.now();
-        result = Object.fromEntries(Object.entries(result).filter(([_, date]) => now - date < 10 * 1000))
+        result = Object.fromEntries(Object.entries(result).filter(([_, date]) => now - date < 1000))
         return result
     } catch {
         return {};
@@ -42,13 +42,17 @@ function getGrantRequests(): GrantRequests {
 }
 
 export class Auth {
+    private isLogin: boolean;
     private apiBaseUrl: string;
 
     constructor(apiBaseUrl: string, navigateFunction: NavigateFunction) {
         this.apiBaseUrl = apiBaseUrl;
+        this.isLogin = false;
     }
 
     async login(returnsTo: string, scopes: string[]) {
+        if (this.isLogin) return;
+        this.isLogin = true;
         const pastGrantRequests = getGrantRequests();
         scopes = scopes.filter(scope => !pastGrantRequests[scope]);
 
@@ -173,7 +177,7 @@ export function RequireLogin({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
 }
 
-export function RequireScopes({ scopes, children }: { scopes: string[], children: React.ReactNode }) {
+export function RequireScopes({ scopes, optionals, children }: { scopes: string[], optionals?: string[], children: React.ReactNode }) {
     const session = useSession();
     const auth = useContext(AuthContext);
     const navigate = useNavigate();
@@ -183,8 +187,9 @@ export function RequireScopes({ scopes, children }: { scopes: string[], children
         if (session.hasRefusedScopes(scopes)) {
             navigate('/refused');
         }
-        else if (!hasScopes(session.session, scopes)) {
-            auth?.login(window.location.href, scopes);
+        else if (!hasScopes(session.session, scopes.concat(optionals ?? []))) {
+            let requestsScopes = scopes.concat(optionals ?? []).concat(session!.session!.scopes).filter((v, i, a) => a.indexOf(v) === i);
+            auth?.login(window.location.href, requestsScopes);
         }
     }, [session, scopes]);
 

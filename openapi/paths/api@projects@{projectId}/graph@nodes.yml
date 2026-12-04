@@ -1,0 +1,35 @@
+post:
+  operationId: createGraphNode
+  summary: Create a new node in the project graph
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/Create_GraphNode.yml"
+  responses:
+    '201':
+      description: Node created successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/Graph_Event.yml"
+    '400':
+      description: Project ID or Payload is invalid
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/ApiError.yml"
+    '404':
+      description: Project not found
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/ApiError.yml"

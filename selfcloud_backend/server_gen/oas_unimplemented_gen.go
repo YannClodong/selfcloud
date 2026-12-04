@@ -16,7 +16,16 @@ var _ Handler = UnimplementedHandler{}
 // CreateCloudFunction implements createCloudFunction operation.
 //
 // POST /api/projects/{projectId}/cloudfunctions
-func (UnimplementedHandler) CreateCloudFunction(ctx context.Context, req *CreateCloudFunction, params CreateCloudFunctionParams) (r *CloudFunction, _ error) {
+func (UnimplementedHandler) CreateCloudFunction(ctx context.Context, req *CreateCloudFunction, params CreateCloudFunctionParams) (r CreateCloudFunctionRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateGraphNode implements createGraphNode operation.
+//
+// Create a new node in the project graph.
+//
+// POST /api/projects/{projectId}/graph/nodes
+func (UnimplementedHandler) CreateGraphNode(ctx context.Context, req *CreateGraphNode, params CreateGraphNodeParams) (r CreateGraphNodeRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -34,17 +43,68 @@ func (UnimplementedHandler) CreateProject(ctx context.Context, req *CreateProjec
 	return r, ht.ErrNotImplemented
 }
 
+// DeleteProject implements deleteProject operation.
+//
+// DELETE /api/projects/{projectId}
+func (UnimplementedHandler) DeleteProject(ctx context.Context, params DeleteProjectParams) (r DeleteProjectRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetGraph implements getGraph operation.
+//
+// GET /api/projects/{projectId}/graph
+func (UnimplementedHandler) GetGraph(ctx context.Context, params GetGraphParams) (r GetGraphRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetGraphEvents implements getGraphEvents operation.
+//
+// Get graph events for the project.
+//
+// GET /api/projects/{projectId}/graph/events
+func (UnimplementedHandler) GetGraphEvents(ctx context.Context, params GetGraphEventsParams) (r GetGraphEventsRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetOrganizationById implements getOrganizationById operation.
+//
+// GET /api/organizations/{orgId}
+func (UnimplementedHandler) GetOrganizationById(ctx context.Context, params GetOrganizationByIdParams) (r GetOrganizationByIdRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetProjectById implements getProjectById operation.
+//
+// GET /api/projects/{projectId}
+func (UnimplementedHandler) GetProjectById(ctx context.Context, params GetProjectByIdParams) (r GetProjectByIdRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetUserById implements getUserById operation.
+//
+// GET /api/users/{userId}
+func (UnimplementedHandler) GetUserById(ctx context.Context, params GetUserByIdParams) (r GetUserByIdRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetUserOrganization implements getUserOrganization operation.
+//
+// GET /api/users/{userId}/organization
+func (UnimplementedHandler) GetUserOrganization(ctx context.Context, params GetUserOrganizationParams) (r GetUserOrganizationRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ListCloudFunctions implements listCloudFunctions operation.
 //
 // GET /api/projects/{projectId}/cloudfunctions
-func (UnimplementedHandler) ListCloudFunctions(ctx context.Context, params ListCloudFunctionsParams) (r []CloudFunction, _ error) {
+func (UnimplementedHandler) ListCloudFunctions(ctx context.Context, params ListCloudFunctionsParams) (r ListCloudFunctionsRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
 // ListOrganizations implements listOrganizations operation.
 //
 // GET /api/organizations
-func (UnimplementedHandler) ListOrganizations(ctx context.Context) (r ListOrganizationsRes, _ error) {
+func (UnimplementedHandler) ListOrganizations(ctx context.Context, params ListOrganizationsParams) (r ListOrganizationsRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -52,5 +112,19 @@ func (UnimplementedHandler) ListOrganizations(ctx context.Context) (r ListOrgani
 //
 // GET /api/projects
 func (UnimplementedHandler) ListProjects(ctx context.Context, params ListProjectsParams) (r ListProjectsRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ListUsers implements listUsers operation.
+//
+// GET /api/users
+func (UnimplementedHandler) ListUsers(ctx context.Context, params ListUsersParams) (r ListUsersRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// SetUserOrganization implements setUserOrganization operation.
+//
+// PUT /api/users/{userId}/organization
+func (UnimplementedHandler) SetUserOrganization(ctx context.Context, req *SetUserOrganization, params SetUserOrganizationParams) (r SetUserOrganizationRes, _ error) {
 	return r, ht.ErrNotImplemented
 }

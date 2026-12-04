@@ -1,0 +1,21 @@
+type: object
+properties:
+  timestamp:
+    type: integer
+    format: int64
+  updated_at:
+    type: integer
+    format: int64
+  nodes:
+    type: array
+    items:
+      $ref: './Graph_Node.yml'
+  edges:
+    type: array
+    items:
+      $ref: './Graph_Edge.yml'
+required:
+  - timestamp
+  - updated_at
+  - nodes
+  - edges

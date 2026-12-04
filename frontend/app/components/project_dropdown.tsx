@@ -2,13 +2,13 @@ import type { Project } from "~/services/api.client";
 import { useCurrentProject } from "../state/project.context";
 
 export type ProjectDropdownProps = {
-  projects: Project[]
+  projects: Project[] | undefined
   onChange: (projectId: string) => void
 }
 export default function ProjectDropdown({ projects, onChange }: ProjectDropdownProps) {
   const currentProject = useCurrentProject();
 
-  if (projects.length === 0) {
+  if (!projects || projects.length === 0) {
     return null;
   }
 

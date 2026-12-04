@@ -1,5 +1,11 @@
 get:
   operationId: listOrganizations
+  parameters:
+    - name: q
+      in: query
+      required: false
+      schema:
+        type: string
   responses:
     '200':
       description: Successful response
@@ -10,7 +16,11 @@ get:
             items:
               $ref: '../components/schemas/Organization.yml'
     '403':
-      $ref: '../components/responses/Forbidden_ListOrganizations.yml'
+      description: Not habilitated to list organizations
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
 
 post:
   operationId: createOrganization
@@ -28,7 +38,17 @@ post:
           schema:
             $ref: '../components/schemas/Organization.yml'
     '403':
-      $ref: '../components/responses/Forbidden_CreateOrganization.yml'
+      description: Not habilitated to create organization
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
+    '400':
+      description: Payload invalid
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
               
 
   deprecated: false

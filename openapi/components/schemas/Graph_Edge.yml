@@ -1,0 +1,22 @@
+type: object
+properties:
+  id:
+    type: string
+
+  source:
+    type: string
+  sourceHandle:
+    type: string
+  target:
+    type: string
+  targetHandle:
+    type: string
+
+  resourceId:
+    type: string
+required:
+  - id
+  - source
+  - sourceHandle
+  - target
+  - targetHandle

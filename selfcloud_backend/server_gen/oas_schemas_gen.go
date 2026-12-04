@@ -28,10 +28,11 @@ func (s *ApiError) SetError(val string) {
 	s.Error = val
 }
 
-func (*ApiError) createOrganizationRes() {}
-func (*ApiError) createProjectRes()      {}
-func (*ApiError) listOrganizationsRes()  {}
-func (*ApiError) listProjectsRes()       {}
+func (*ApiError) createCloudFunctionRes() {}
+func (*ApiError) listCloudFunctionsRes()  {}
+func (*ApiError) listOrganizationsRes()   {}
+func (*ApiError) listProjectsRes()        {}
+func (*ApiError) listUsersRes()           {}
 
 // Ref: #/components/schemas/CloudFunction
 type CloudFunction struct {
@@ -81,6 +82,8 @@ func (s *CloudFunction) SetProjectId(val string) {
 	s.ProjectId = val
 }
 
+func (*CloudFunction) createCloudFunctionRes() {}
+
 // Ref: #/components/schemas/Create_CloudFunction
 type CreateCloudFunction struct {
 	Name        string    `json:"name"`
@@ -106,6 +109,51 @@ func (s *CreateCloudFunction) SetName(val string) {
 func (s *CreateCloudFunction) SetDescription(val OptString) {
 	s.Description = val
 }
+
+// Ref: #/components/schemas/Create_GraphNode
+type CreateGraphNode struct {
+	Type      string  `json:"type"`
+	PositionX float64 `json:"positionX"`
+	PositionY float64 `json:"positionY"`
+}
+
+// GetType returns the value of Type.
+func (s *CreateGraphNode) GetType() string {
+	return s.Type
+}
+
+// GetPositionX returns the value of PositionX.
+func (s *CreateGraphNode) GetPositionX() float64 {
+	return s.PositionX
+}
+
+// GetPositionY returns the value of PositionY.
+func (s *CreateGraphNode) GetPositionY() float64 {
+	return s.PositionY
+}
+
+// SetType sets the value of Type.
+func (s *CreateGraphNode) SetType(val string) {
+	s.Type = val
+}
+
+// SetPositionX sets the value of PositionX.
+func (s *CreateGraphNode) SetPositionX(val float64) {
+	s.PositionX = val
+}
+
+// SetPositionY sets the value of PositionY.
+func (s *CreateGraphNode) SetPositionY(val float64) {
+	s.PositionY = val
+}
+
+type CreateGraphNodeBadRequest ApiError
+
+func (*CreateGraphNodeBadRequest) createGraphNodeRes() {}
+
+type CreateGraphNodeNotFound ApiError
+
+func (*CreateGraphNodeNotFound) createGraphNodeRes() {}
 
 // Ref: #/components/schemas/Create_Organization
 type CreateOrganization struct {
@@ -133,10 +181,19 @@ func (s *CreateOrganization) SetDescription(val OptString) {
 	s.Description = val
 }
 
+type CreateOrganizationBadRequest ApiError
+
+func (*CreateOrganizationBadRequest) createOrganizationRes() {}
+
+type CreateOrganizationForbidden ApiError
+
+func (*CreateOrganizationForbidden) createOrganizationRes() {}
+
 // Ref: #/components/schemas/Create_Project
 type CreateProject struct {
-	Name        string    `json:"name"`
-	Description OptString `json:"description"`
+	Name           string    `json:"name"`
+	Description    OptString `json:"description"`
+	OrganizationId string    `json:"organizationId"`
 }
 
 // GetName returns the value of Name.
@@ -149,6 +206,11 @@ func (s *CreateProject) GetDescription() OptString {
 	return s.Description
 }
 
+// GetOrganizationId returns the value of OrganizationId.
+func (s *CreateProject) GetOrganizationId() string {
+	return s.OrganizationId
+}
+
 // SetName sets the value of Name.
 func (s *CreateProject) SetName(val string) {
 	s.Name = val
@@ -159,6 +221,344 @@ func (s *CreateProject) SetDescription(val OptString) {
 	s.Description = val
 }
 
+// SetOrganizationId sets the value of OrganizationId.
+func (s *CreateProject) SetOrganizationId(val string) {
+	s.OrganizationId = val
+}
+
+type CreateProjectBadRequest ApiError
+
+func (*CreateProjectBadRequest) createProjectRes() {}
+
+type CreateProjectForbidden ApiError
+
+func (*CreateProjectForbidden) createProjectRes() {}
+
+type CreateProjectNotFound ApiError
+
+func (*CreateProjectNotFound) createProjectRes() {}
+
+type DeleteProjectBadRequest ApiError
+
+func (*DeleteProjectBadRequest) deleteProjectRes() {}
+
+type DeleteProjectForbidden ApiError
+
+func (*DeleteProjectForbidden) deleteProjectRes() {}
+
+// DeleteProjectNoContent is response for DeleteProject operation.
+type DeleteProjectNoContent struct{}
+
+func (*DeleteProjectNoContent) deleteProjectRes() {}
+
+type DeleteProjectNotFound ApiError
+
+func (*DeleteProjectNotFound) deleteProjectRes() {}
+
+type GetGraphBadRequest ApiError
+
+func (*GetGraphBadRequest) getGraphRes() {}
+
+type GetGraphEventsBadRequest ApiError
+
+func (*GetGraphEventsBadRequest) getGraphEventsRes() {}
+
+type GetGraphEventsNotFound ApiError
+
+func (*GetGraphEventsNotFound) getGraphEventsRes() {}
+
+type GetGraphEventsOKApplicationJSON []GraphEvent
+
+func (*GetGraphEventsOKApplicationJSON) getGraphEventsRes() {}
+
+type GetGraphNotFound ApiError
+
+func (*GetGraphNotFound) getGraphRes() {}
+
+type GetOrganizationByIdBadRequest ApiError
+
+func (*GetOrganizationByIdBadRequest) getOrganizationByIdRes() {}
+
+type GetOrganizationByIdForbidden ApiError
+
+func (*GetOrganizationByIdForbidden) getOrganizationByIdRes() {}
+
+type GetOrganizationByIdNotFound ApiError
+
+func (*GetOrganizationByIdNotFound) getOrganizationByIdRes() {}
+
+type GetProjectByIdBadRequest ApiError
+
+func (*GetProjectByIdBadRequest) getProjectByIdRes() {}
+
+type GetProjectByIdForbidden ApiError
+
+func (*GetProjectByIdForbidden) getProjectByIdRes() {}
+
+type GetProjectByIdNotFound ApiError
+
+func (*GetProjectByIdNotFound) getProjectByIdRes() {}
+
+type GetUserByIdForbidden ApiError
+
+func (*GetUserByIdForbidden) getUserByIdRes() {}
+
+type GetUserByIdNotFound ApiError
+
+func (*GetUserByIdNotFound) getUserByIdRes() {}
+
+type GetUserOrganizationForbidden ApiError
+
+func (*GetUserOrganizationForbidden) getUserOrganizationRes() {}
+
+type GetUserOrganizationNotFound ApiError
+
+func (*GetUserOrganizationNotFound) getUserOrganizationRes() {}
+
+// Ref: #/components/schemas/Graph
+type Graph struct {
+	Timestamp int64       `json:"timestamp"`
+	UpdatedAt int64       `json:"updated_at"`
+	Nodes     []GraphNode `json:"nodes"`
+	Edges     []GraphEdge `json:"edges"`
+}
+
+// GetTimestamp returns the value of Timestamp.
+func (s *Graph) GetTimestamp() int64 {
+	return s.Timestamp
+}
+
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *Graph) GetUpdatedAt() int64 {
+	return s.UpdatedAt
+}
+
+// GetNodes returns the value of Nodes.
+func (s *Graph) GetNodes() []GraphNode {
+	return s.Nodes
+}
+
+// GetEdges returns the value of Edges.
+func (s *Graph) GetEdges() []GraphEdge {
+	return s.Edges
+}
+
+// SetTimestamp sets the value of Timestamp.
+func (s *Graph) SetTimestamp(val int64) {
+	s.Timestamp = val
+}
+
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *Graph) SetUpdatedAt(val int64) {
+	s.UpdatedAt = val
+}
+
+// SetNodes sets the value of Nodes.
+func (s *Graph) SetNodes(val []GraphNode) {
+	s.Nodes = val
+}
+
+// SetEdges sets the value of Edges.
+func (s *Graph) SetEdges(val []GraphEdge) {
+	s.Edges = val
+}
+
+func (*Graph) getGraphRes() {}
+
+// Ref: #/components/schemas/Graph_Edge
+type GraphEdge struct {
+	ID           string    `json:"id"`
+	Source       string    `json:"source"`
+	SourceHandle string    `json:"sourceHandle"`
+	Target       string    `json:"target"`
+	TargetHandle string    `json:"targetHandle"`
+	ResourceId   OptString `json:"resourceId"`
+}
+
+// GetID returns the value of ID.
+func (s *GraphEdge) GetID() string {
+	return s.ID
+}
+
+// GetSource returns the value of Source.
+func (s *GraphEdge) GetSource() string {
+	return s.Source
+}
+
+// GetSourceHandle returns the value of SourceHandle.
+func (s *GraphEdge) GetSourceHandle() string {
+	return s.SourceHandle
+}
+
+// GetTarget returns the value of Target.
+func (s *GraphEdge) GetTarget() string {
+	return s.Target
+}
+
+// GetTargetHandle returns the value of TargetHandle.
+func (s *GraphEdge) GetTargetHandle() string {
+	return s.TargetHandle
+}
+
+// GetResourceId returns the value of ResourceId.
+func (s *GraphEdge) GetResourceId() OptString {
+	return s.ResourceId
+}
+
+// SetID sets the value of ID.
+func (s *GraphEdge) SetID(val string) {
+	s.ID = val
+}
+
+// SetSource sets the value of Source.
+func (s *GraphEdge) SetSource(val string) {
+	s.Source = val
+}
+
+// SetSourceHandle sets the value of SourceHandle.
+func (s *GraphEdge) SetSourceHandle(val string) {
+	s.SourceHandle = val
+}
+
+// SetTarget sets the value of Target.
+func (s *GraphEdge) SetTarget(val string) {
+	s.Target = val
+}
+
+// SetTargetHandle sets the value of TargetHandle.
+func (s *GraphEdge) SetTargetHandle(val string) {
+	s.TargetHandle = val
+}
+
+// SetResourceId sets the value of ResourceId.
+func (s *GraphEdge) SetResourceId(val OptString) {
+	s.ResourceId = val
+}
+
+// Ref: #/components/schemas/Graph_Event
+type GraphEvent struct {
+	Timestamp    int         `json:"timestamp"`
+	Nodes        []GraphNode `json:"nodes"`
+	Edges        []GraphEdge `json:"edges"`
+	DeletedEdges []string    `json:"deleted_edges"`
+	DeletedNodes []string    `json:"deleted_nodes"`
+}
+
+// GetTimestamp returns the value of Timestamp.
+func (s *GraphEvent) GetTimestamp() int {
+	return s.Timestamp
+}
+
+// GetNodes returns the value of Nodes.
+func (s *GraphEvent) GetNodes() []GraphNode {
+	return s.Nodes
+}
+
+// GetEdges returns the value of Edges.
+func (s *GraphEvent) GetEdges() []GraphEdge {
+	return s.Edges
+}
+
+// GetDeletedEdges returns the value of DeletedEdges.
+func (s *GraphEvent) GetDeletedEdges() []string {
+	return s.DeletedEdges
+}
+
+// GetDeletedNodes returns the value of DeletedNodes.
+func (s *GraphEvent) GetDeletedNodes() []string {
+	return s.DeletedNodes
+}
+
+// SetTimestamp sets the value of Timestamp.
+func (s *GraphEvent) SetTimestamp(val int) {
+	s.Timestamp = val
+}
+
+// SetNodes sets the value of Nodes.
+func (s *GraphEvent) SetNodes(val []GraphNode) {
+	s.Nodes = val
+}
+
+// SetEdges sets the value of Edges.
+func (s *GraphEvent) SetEdges(val []GraphEdge) {
+	s.Edges = val
+}
+
+// SetDeletedEdges sets the value of DeletedEdges.
+func (s *GraphEvent) SetDeletedEdges(val []string) {
+	s.DeletedEdges = val
+}
+
+// SetDeletedNodes sets the value of DeletedNodes.
+func (s *GraphEvent) SetDeletedNodes(val []string) {
+	s.DeletedNodes = val
+}
+
+func (*GraphEvent) createGraphNodeRes() {}
+
+// Ref: #/components/schemas/Graph_Node
+type GraphNode struct {
+	ID         string    `json:"id"`
+	Type       string    `json:"type"`
+	ResourceId OptString `json:"resourceId"`
+	PositionX  float64   `json:"positionX"`
+	PositionY  float64   `json:"positionY"`
+}
+
+// GetID returns the value of ID.
+func (s *GraphNode) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *GraphNode) GetType() string {
+	return s.Type
+}
+
+// GetResourceId returns the value of ResourceId.
+func (s *GraphNode) GetResourceId() OptString {
+	return s.ResourceId
+}
+
+// GetPositionX returns the value of PositionX.
+func (s *GraphNode) GetPositionX() float64 {
+	return s.PositionX
+}
+
+// GetPositionY returns the value of PositionY.
+func (s *GraphNode) GetPositionY() float64 {
+	return s.PositionY
+}
+
+// SetID sets the value of ID.
+func (s *GraphNode) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *GraphNode) SetType(val string) {
+	s.Type = val
+}
+
+// SetResourceId sets the value of ResourceId.
+func (s *GraphNode) SetResourceId(val OptString) {
+	s.ResourceId = val
+}
+
+// SetPositionX sets the value of PositionX.
+func (s *GraphNode) SetPositionX(val float64) {
+	s.PositionX = val
+}
+
+// SetPositionY sets the value of PositionY.
+func (s *GraphNode) SetPositionY(val float64) {
+	s.PositionY = val
+}
+
+type ListCloudFunctionsOKApplicationJSON []CloudFunction
+
+func (*ListCloudFunctionsOKApplicationJSON) listCloudFunctionsRes() {}
+
 type ListOrganizationsOKApplicationJSON []Organization
 
 func (*ListOrganizationsOKApplicationJSON) listOrganizationsRes() {}
@@ -166,6 +566,10 @@ func (*ListOrganizationsOKApplicationJSON) listOrganizationsRes() {}
 type ListProjectsOKApplicationJSON []Project
 
 func (*ListProjectsOKApplicationJSON) listProjectsRes() {}
+
+type ListUsersOKApplicationJSON []User
+
+func (*ListUsersOKApplicationJSON) listUsersRes() {}
 
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
@@ -296,7 +700,10 @@ func (s *Organization) SetDescription(val OptString) {
 	s.Description = val
 }
 
-func (*Organization) createOrganizationRes() {}
+func (*Organization) createOrganizationRes()  {}
+func (*Organization) getOrganizationByIdRes() {}
+func (*Organization) getUserOrganizationRes() {}
+func (*Organization) setUserOrganizationRes() {}
 
 // Ref: #/components/schemas/Project
 type Project struct {
@@ -346,4 +753,67 @@ func (s *Project) SetOrganizationId(val string) {
 	s.OrganizationId = val
 }
 
-func (*Project) createProjectRes() {}
+func (*Project) createProjectRes()  {}
+func (*Project) getProjectByIdRes() {}
+
+// Ref: #/components/schemas/Set_UserOrganization
+type SetUserOrganization struct {
+	Organization string `json:"organization"`
+}
+
+// GetOrganization returns the value of Organization.
+func (s *SetUserOrganization) GetOrganization() string {
+	return s.Organization
+}
+
+// SetOrganization sets the value of Organization.
+func (s *SetUserOrganization) SetOrganization(val string) {
+	s.Organization = val
+}
+
+type SetUserOrganizationForbidden ApiError
+
+func (*SetUserOrganizationForbidden) setUserOrganizationRes() {}
+
+type SetUserOrganizationNotFound ApiError
+
+func (*SetUserOrganizationNotFound) setUserOrganizationRes() {}
+
+// Ref: #/components/schemas/User
+type User struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Email string `json:"email"`
+}
+
+// GetID returns the value of ID.
+func (s *User) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *User) GetName() string {
+	return s.Name
+}
+
+// GetEmail returns the value of Email.
+func (s *User) GetEmail() string {
+	return s.Email
+}
+
+// SetID sets the value of ID.
+func (s *User) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *User) SetName(val string) {
+	s.Name = val
+}
+
+// SetEmail sets the value of Email.
+func (s *User) SetEmail(val string) {
+	s.Email = val
+}
+
+func (*User) getUserByIdRes() {}

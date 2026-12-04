@@ -24,8 +24,8 @@ func CoalesceString(defaultValue string, value ...*string) string {
 	return defaultValue
 }
 
-func NewOptString(value *string) *server_gen.OptString {
-	return &server_gen.OptString{
+func NewOptString(value *string) server_gen.OptString {
+	return server_gen.OptString{
 		Set:   value != nil,
 		Value: Coalesce("", value),
 	}

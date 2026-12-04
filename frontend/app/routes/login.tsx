@@ -19,7 +19,7 @@ export default function Login() {
     const session = useSession()
 
     return  (
-         <Scaffold toolbar={<Toolbar />}>
+         <Scaffold>
             {session && session.session && <p>Hello {session.session.username} ({session.session.email})</p>}
             <Button text="Login" onClick={() => auth.login(`${window.location.origin}/login`, [])} />
          </Scaffold>

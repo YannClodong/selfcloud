@@ -1,0 +1,35 @@
+get:
+  operationId: getOrganizationById
+  deprecated: false
+  parameters:
+    - name: orgId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/Organization.yml'
+    '404':
+      description: Organization not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
+    '403':
+      description: Not habilitated to get organization
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
+    '400':
+      description: Organization ID invalid
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'

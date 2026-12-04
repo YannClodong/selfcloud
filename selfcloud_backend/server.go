@@ -42,23 +42,24 @@ func Run(ctx context.Context) error {
 		Services: services,
 	}
 
-	var server http.Handler
-	server, err = server_gen.NewServer(
+	var httpServer http.Handler
+	httpServer, err = server_gen.NewServer(
 		handler,
+		server_gen.WithErrorHandler(server.ServerErrorHandler),
 	)
 	if err != nil {
 		return err
 	}
 
 	// Apply middlewares
-	server = services.AuthenticationService.Middleware(server)
-	server = services.FrontendService.Middleware(server)
-	server = CorsMiddleware(server)
+	httpServer = services.AuthenticationService.Middleware(httpServer)
+	httpServer = services.FrontendService.Middleware(httpServer)
+	httpServer = CorsMiddleware(httpServer)
 
 	// Terminate TLS at a trusted local reverse proxy before exposing the API.
 	address := net.JoinHostPort(cfg.ListenHost, strconv.Itoa(cfg.Port))
 	logger.Info("Starting server", "address", address)
-	err = http.ListenAndServe(address, server)
+	err = http.ListenAndServe(address, httpServer)
 	if err != nil {
 		return err
 	}

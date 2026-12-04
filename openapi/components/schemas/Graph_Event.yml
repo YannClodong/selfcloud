@@ -1,0 +1,22 @@
+type: object
+properties:
+  timestamp:
+    type: integer
+  nodes:
+    type: array
+    items:
+      $ref: "./Graph_Node.yml"
+  edges:
+    type: array
+    items:
+      $ref: "./Graph_Edge.yml"
+  deleted_edges:
+    type: array
+    items:
+      type: string
+  deleted_nodes:
+    type: array
+    items:
+      type: string
+required:
+  - timestamp

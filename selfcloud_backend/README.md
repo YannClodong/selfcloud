@@ -33,10 +33,24 @@ apply all pending migrations with go-migrate. It connects to the development
 database using `PGPASSWORD` supplied by Compose and records applied versions
 in `schema_migrations`.
 
+The resources and graph migration upgrades existing cloud functions in place,
+preserving their IDs as resource IDs. It requires unique project names within
+each organization, resource names within each project, user emails, and
+user/project pairs; resolve any existing duplicates before migrating. Rolling
+this migration back removes graph data and resources other than cloud
+functions, so back up the database before rolling back.
+If an upgrade fails, go-migrate marks the version dirty; inspect the database
+and resolve the cause before correcting the recorded version and retrying.
+
 Run repository integration tests inside the devcontainer with
-`go test ./selfcloud_backend/database`. They require PostgreSQL and
+`go test ./selfcloud_backend/database/...`. They require PostgreSQL and
 `PGPASSWORD`, and create and remove isolated temporary databases using the
 project migrations.
+
+Migration tests can use `MigrationTester.TestMigration` with before/after hooks
+to prepare and check data across an upgrade and rollback. For expected
+failures, `GetDbBeforeMigration` and `MigrateUp` provide the isolated prior
+schema and the underlying migration error.
 
 On the host, the initialization script creates `.devcontainer/.env` with
 random local passwords and a cookie key. Keep this untracked file private and

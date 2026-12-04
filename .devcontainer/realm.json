@@ -148,6 +148,17 @@
       },
       "protocol": "openid-connect",
       "protocolMappers": []
+    },
+    {
+      "id": "selfcloud:users",
+      "name": "selfcloud:users",
+      "description": "Scope for user access",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocol": "openid-connect",
+      "protocolMappers": []
     }
   ],
   "users": [
@@ -188,6 +199,12 @@
       },
       {
         "clientScope": "selfcloud:projects",
+        "roles": [
+          "selfcloud:admins"
+        ]
+      },
+      {
+        "clientScope": "selfcloud:users",
         "roles": [
           "selfcloud:admins"
         ]

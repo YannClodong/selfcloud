@@ -7,6 +7,7 @@ get:
       required: true
       schema:
         type: string
+        format: uuid
   responses:
     '200':
       description: Successful response
@@ -16,6 +17,12 @@ get:
             type: array
             items:
               $ref: '../../components/schemas/CloudFunction.yml'
+    '400':
+      description: Project ID is invalid
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/ApiError.yml'
 
 post:
   operationId: createCloudFunction
@@ -26,6 +33,7 @@ post:
       required: true
       schema:
         type: string
+        format: uuid
   requestBody:
     required: true
     content:
@@ -39,4 +47,10 @@ post:
         application/json:
           schema:
             $ref: '../../components/schemas/CloudFunction.yml'
+    '400':
+      description: Project ID or Payload is invalid
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/ApiError.yml'
 

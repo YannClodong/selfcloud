@@ -1,10 +1,15 @@
 get:
   operationId: listUsers
+  deprecated: false
   parameters:
     - name: has_org
       in: query
       schema:
         type: boolean
+    - name: q
+      in: query
+      schema:
+        type: string
   responses:
     '200':
       description: Successful response
@@ -14,4 +19,9 @@ get:
             type: array
             items:
               $ref: '../components/schemas/User.yml'
-  deprecated: false
+    '403':
+      description: Not habilitated to list users
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'

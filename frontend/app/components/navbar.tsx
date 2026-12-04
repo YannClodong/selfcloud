@@ -15,7 +15,6 @@ type NavbarProps = {
 
 const navbarItems: NavbarItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Admin", href: "/admin", scopes: ["selfcloud:admin"] }
 ];
 

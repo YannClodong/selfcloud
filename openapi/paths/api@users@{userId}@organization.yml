@@ -1,5 +1,11 @@
 get:
   operationId: getUserOrganization
+  parameters:
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
   responses:
     '200':
       description: Successful response
@@ -7,15 +13,29 @@ get:
         application/json:
           schema:
             $ref: '../components/schemas/Organization.yml'
-    '401':
-      description: Unauthorized
+    '403':
+      description: Not habilitated to get user organization
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
     '404':
-      description: Not found
+      description: User not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
     
   deprecated: false
 
 put:
   operationId: setUserOrganization
+  parameters:
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
   requestBody:
     required: true
     content:
@@ -29,8 +49,15 @@ put:
         application/json:
           schema:
             $ref: '../components/schemas/Organization.yml'
-    '401':
-      description: Unauthorized
+    '403':
+      description: Not habilitated to set user organization
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'
     '404':
-      description: Not found
-  deprecated: false
+      description: User not found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ApiError.yml'

@@ -1,0 +1,146 @@
+package database_graph
+
+import (
+	"context"
+
+	database_projects "github.com/YannClodong/selfcloud/selfcloud_backend/database/projects"
+	"github.com/google/uuid"
+
+	"time"
+
+	"gorm.io/gorm"
+)
+
+type IGraphRepository interface {
+	GetGraph(ctx context.Context, projectId uuid.UUID) (*Graph, error)
+	CreateNode(ctx context.Context, node *GraphNodeEntity) (event *GraphEventEntity, resultErr error)
+	GetEvents(ctx context.Context, projectId uuid.UUID, since time.Time) ([]GraphEventEntity, error)
+}
+
+type GraphRepository struct {
+	db *gorm.DB
+}
+
+func NewGraphRepository(db *gorm.DB) *GraphRepository {
+	return &GraphRepository{db: db}
+}
+
+type Graph struct {
+	Nodes         []*GraphNodeEntity `json:"nodes,omitempty"`
+	Edges         []GraphEdgeEntity  `json:"edges,omitempty"`
+	LastUpdatedAt time.Time          `json:"last_updated_at,omitempty" gorm:""`
+}
+
+var ErrProjectNotFound = gorm.ErrRecordNotFound
+
+func (r *GraphRepository) GetGraph(ctx context.Context, projectId uuid.UUID) (resGraph *Graph, resErr error) {
+	tx := r.db.WithContext(ctx).Begin()
+	defer func() {
+		if r := recover(); r != nil {
+			tx.Rollback()
+		}
+		if resErr != nil {
+			tx.Rollback()
+		} else {
+			tx.Commit()
+		}
+	}()
+	prjExists := int64(0)
+	res := tx.Where("id = ?", projectId).Model(&database_projects.ProjectEntity{}).Count(&prjExists)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if prjExists == 0 {
+		return nil, ErrProjectNotFound
+	}
+
+	nodes := make([]*GraphNodeEntity, 0)
+	if err := tx.Where("project_id = ?", projectId).Find(&nodes).Error; err != nil {
+		return nil, err
+	}
+
+	edges := make([]GraphEdgeEntity, 0)
+	err := tx.
+		Joins("JOIN graph_nodes s ON s.id = graph_edges.source_id").
+		Joins("JOIN graph_nodes t ON t.id = graph_edges.target_id").
+		Where("s.project_id = ? AND t.project_id = ?", projectId, projectId).
+		Preload("Source").Preload("Target").Find(&edges).Error
+	if err != nil {
+		return nil, err
+	}
+
+	lastUpdatedAt := time.Time{}
+	for _, node := range nodes {
+		if node.UpdatedAt.After(lastUpdatedAt) {
+			lastUpdatedAt = node.UpdatedAt
+		}
+	}
+	for _, edge := range edges {
+		if edge.UpdatedAt.After(lastUpdatedAt) {
+			lastUpdatedAt = edge.UpdatedAt
+		}
+	}
+
+	return &Graph{
+		Nodes:         nodes,
+		Edges:         edges,
+		LastUpdatedAt: lastUpdatedAt,
+	}, nil
+}
+
+func (r *GraphRepository) CreateNode(ctx context.Context, node *GraphNodeEntity) (event *GraphEventEntity, resultErr error) {
+	tx := r.db.WithContext(ctx).Begin()
+	defer func() {
+		if r := recover(); r != nil {
+			tx.Rollback()
+		}
+		if resultErr != nil {
+			tx.Rollback()
+		} else {
+			tx.Commit()
+		}
+	}()
+
+	res := tx.Create(node)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+
+	event = &GraphEventEntity{
+		ID:        node.ID,
+		ProjectID: node.ProjectID,
+		CreatedAt: node.CreatedAt,
+		UpdatedAt: node.UpdatedAt,
+
+		NodesID: []uuid.UUID{
+			node.ID,
+		},
+	}
+	res = tx.Create(event)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	return event, nil
+
+}
+
+func (r *GraphRepository) AddEvent(ctx context.Context, event *GraphEventEntity) error {
+	return r.db.WithContext(ctx).Create(event).Error
+}
+
+func (r *GraphRepository) GetEvents(ctx context.Context, projectId uuid.UUID, since time.Time) ([]GraphEventEntity, error) {
+	events := make([]GraphEventEntity, 0)
+	prjExists := int64(0)
+	res := r.db.WithContext(ctx).Where("id = ?", projectId).Model(&database_projects.ProjectEntity{}).Count(&prjExists)
+	if res.Error != nil {
+		return nil, res.Error
+	}
+	if prjExists == 0 {
+		return nil, ErrProjectNotFound
+	}
+
+	if err := r.db.WithContext(ctx).Where("project_id = ? AND created_at >= ?", projectId, since).Find(&events).Error; err != nil {
+		return nil, err
+	}
+	return events, nil
+}

@@ -8,40 +8,50 @@ servers:
 paths:
   /api/organizations:
     $ref: "./paths/api@organizations.yml"
+  /api/organizations/{orgId}:
+    $ref: "./paths/api@organizations@{orgId}.yml"
   /api/projects:
     $ref: "./paths/api@projects.yml"
+  /api/projects/{projectId}:
+    $ref: "./paths/api@projects@{projectId}.yml"
   /api/projects/{projectId}/cloudfunctions: 
     $ref: "./paths/api@projects@{projectId}/cloudfunctions.yml"
+  /api/projects/{projectId}/graph:
+    $ref: "./paths/api@projects@{projectId}/graph.yml"
+  /api/projects/{projectId}/graph/nodes:
+    $ref: "./paths/api@projects@{projectId}/graph@nodes.yml"
+  /api/projects/{projectId}/graph/events:
+    $ref: "./paths/api@projects@{projectId}/graph@events.yml"
   /api/users:
     $ref: "./paths/api@users.yml"
+  /api/users/{userId}:
+    $ref: "./paths/api@users@{userId}.yml"
   /api/users/{userId}/organization:
     $ref: "./paths/api@users@{userId}@organization.yml"
 components:
-  requestBodies:
-    Forbidden_CreateOrganization:
-      $ref: "./components/responses/Forbidden_CreateOrganization.yml"
-    Forbidden_ListOrganizations:
-      $ref: "./components/responses/Forbidden_ListOrganizations.yml"
-    Forbidden_ListProjects:
-      $ref: "./components/responses/Forbidden_ListProjects.yml"
-    Forbidden_CreateProject:
-      $ref: "./components/responses/Forbidden_CreateProject.yml"
+  requestBodies: {}
   schemas:
     Session:
       $ref: "./components/schemas/Session.yml"
-    ApiError:
-      $ref: "./components/schemas/ApiError.yml"
+    # ApiError:
+    #   $ref: "./components/schemas/ApiError.yml"
     Create_CloudFunction:
       $ref: "./components/schemas/Create_CloudFunction.yml"
     Create_Project:
       $ref: "./components/schemas/Create_Project.yml"
     Create_Organization:
       $ref: "./components/schemas/Create_Organization.yml"
+    Create_GraphNode:
+      $ref: "./components/schemas/Create_GraphNode.yml"
     CloudFunction:
       $ref: "./components/schemas/CloudFunction.yml"
     Organization:
       $ref: "./components/schemas/Organization.yml"
+    List_Organizations:
+      $ref: "./components/schemas/List_Organizations.yml"
     Set_UserOrganization:
       $ref: "./components/schemas/Set_UserOrganization.yml"
     User:
       $ref: "./components/schemas/User.yml"
+    Graph_Event:
+      $ref: "./components/schemas/Graph_Event.yml"

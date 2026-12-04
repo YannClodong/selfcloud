@@ -1,48 +1,36 @@
 import { useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import Button from "~/components/button";
+import Container from "~/components/container";
 import Scaffold from "~/components/scaffold";
-import { RequireScopes } from "~/state/auth.context";
+import { IfHasScopes, RequireScopes } from "~/state/auth.context";
 import { client } from "~/services/api";
-import type { Organization } from "~/services/api";
+import type { Organization, Project } from "~/services/api";
+import Tabs from "~/components/tabs";
+import UsersTab from "~/components/admin_page/users_tab";
+import ProjectsTab from "~/components/admin_page/projects_tab";
+import OrganizationsTab from "~/components/admin_page/organizations_tab";
+import adminTabs from "./admin/tabs";
 
 export default function Admin() {
     const navigate = useNavigate();
 
     const [organizations, setOrganizations] = useState<Organization[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
 
     useEffect(() => {
         client.listOrganizations().then(setOrganizations).catch(console.error);
+        client.listProjects().then(setProjects).catch(console.error);
     }, []);
 
     return (
-        <RequireScopes scopes={["selfcloud:admin"]}>
-            <Scaffold>
-                <h1>Organizations</h1>
-                <ul className="mb-3">
-                    {organizations.length === 0 ? (
-                        <li>No organizations found</li>
-                    ) : (
-                        organizations.map(org => (
-                            <li key={org.id}>{org.name}</li>
-                        ))
-                    )}
-                </ul>
-
-                <Button
-                    text="Create Project"
-                    onClick={() => {
-                        navigate("create-project");
-                    }}
-                >
-                </Button>
-                <Button
-                    text="Create Organization"
-                    onClick={() => {
-                        navigate("create-organization");
-                    }}
-                >
-                </Button>
+        <RequireScopes scopes={["selfcloud:admin"]} optionals={["selfcloud:organizations", "selfcloud:users", "selfcloud:projects"]}>
+            <Scaffold noContainer={true}>
+                <Container solid={false}>
+                    <Tabs elements={adminTabs}>
+                        <h1>Admin Overview</h1>
+                    </Tabs>
+                </Container>
             </Scaffold>
         </RequireScopes>
     );

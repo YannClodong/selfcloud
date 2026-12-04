@@ -1,0 +1,38 @@
+get:
+  operationId: getGraphEvents
+  summary: Get graph events for the project
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: since
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: unix-milli
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "../../components/schemas/Graph_Event.yml"
+    '404':
+      description: Project not found
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/ApiError.yml"
+    '400':
+      description: Project ID is invalid
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/ApiError.yml"
+      

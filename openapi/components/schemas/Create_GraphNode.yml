@@ -1,0 +1,12 @@
+type: object
+properties:
+  type:
+    type: string
+  positionX:
+    type: number
+  positionY:
+    type: number
+required:
+  - type
+  - positionX
+  - positionY

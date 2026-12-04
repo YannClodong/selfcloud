@@ -1,0 +1,2 @@
+ALTER TABLE graph_nodes
+    ADD COLUMN type VARCHAR(255) NOT NULL DEFAULT '';

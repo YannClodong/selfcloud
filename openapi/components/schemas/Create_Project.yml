@@ -4,5 +4,8 @@ properties:
     type: string
   description:
     type: string
+  organizationId:
+    type: string
 required:
   - name
+  - organizationId

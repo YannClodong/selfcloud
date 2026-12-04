@@ -16,7 +16,7 @@ import (
 	"time"
 
 	"github.com/YannClodong/selfcloud/selfcloud_backend/config"
-	"github.com/YannClodong/selfcloud/selfcloud_backend/database"
+	database_users "github.com/YannClodong/selfcloud/selfcloud_backend/database/users"
 	"github.com/YannClodong/selfcloud/selfcloud_backend/utils"
 	"github.com/auth0/go-jwt-middleware/v3/validator"
 	"github.com/golang-jwt/jwt/v5"
@@ -75,12 +75,12 @@ type mockSecureCookie struct {
 
 type mockUserRepository struct{}
 
-func (mockUserRepository) GetByID(context.Context, string) (*database.UserEntity, error) {
-	return nil, nil
+func (mockUserRepository) EnsureUser(context.Context, *database_users.UserEntity) error {
+	return nil
 }
 
-func (mockUserRepository) EnsureUser(context.Context, *database.UserEntity) error {
-	return nil
+func (mockUserRepository) GetByID(ctx context.Context, id string) (*database_users.UserEntity, error) {
+	return &database_users.UserEntity{ID: id}, nil
 }
 
 func (m *mockSecureCookie) AddCookie(w http.ResponseWriter, name, value string, maxAge int) error {

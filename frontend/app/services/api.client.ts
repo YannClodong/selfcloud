@@ -13,11 +13,6 @@ export type Session = {
     scopes: string[];
 };
 
-export type ApiError_2 = {
-    code: number;
-    error: string;
-};
-
 export type Create_CloudFunction = {
     name: string;
     description?: string;
@@ -26,11 +21,18 @@ export type Create_CloudFunction = {
 export type Create_Project = {
     name: string;
     description?: string;
+    organizationId: string;
 };
 
 export type Create_Organization = {
     name: string;
     description?: string;
+};
+
+export type Create_GraphNode = {
+    type: string;
+    positionX: number;
+    positionY: number;
 };
 
 export type CloudFunction = {
@@ -46,6 +48,31 @@ export type Organization = {
     description?: string;
 };
 
+export type List_Organizations = Organization[];
+
+export type Set_UserOrganization = {
+    organization: string;
+};
+
+export type User = {
+    id: string;
+    name: string;
+    email: string;
+};
+
+export type Graph_Event = {
+    timestamp: number;
+    nodes?: Graph_Node[];
+    edges?: Graph_Edge[];
+    deleted_edges?: string[];
+    deleted_nodes?: string[];
+};
+
+export type ApiError_2 = {
+    code: number;
+    error: string;
+};
+
 export type Project = {
     id: string;
     name: string;
@@ -53,7 +80,45 @@ export type Project = {
     organizationId: string;
 };
 
+export type Graph_Node = {
+    id: string;
+    type: string;
+    resourceId?: string;
+    positionX: number;
+    positionY: number;
+};
+
+export type Graph_Edge = {
+    id: string;
+    source: string;
+    sourceHandle: string;
+    target: string;
+    targetHandle: string;
+    resourceId?: string;
+};
+
+export type Graph = {
+    /**
+     * @format int64
+     */
+    timestamp: number;
+    /**
+     * @format int64
+     */
+    updated_at: number;
+    nodes: Graph_Node[];
+    edges: Graph_Edge[];
+};
+
 export type ListOrganizationsResult = Organization[];
+
+export type ListOrganizationsQuery = {
+    q?: string;
+};
+
+export type ListOrganizationsVariables = {
+    query?: ListOrganizationsQuery;
+};
 
 export type CreateOrganizationResult = Organization;
 
@@ -61,6 +126,19 @@ export type CreateOrganizationBody = Create_Organization;
 
 export type CreateOrganizationVariables = {
     body: CreateOrganizationBody;
+};
+
+export type GetOrganizationByIdResult = Organization;
+
+export type GetOrganizationByIdPath = {
+    /**
+     * @format uuid
+     */
+    orgId: string;
+};
+
+export type GetOrganizationByIdVariables = {
+    path: GetOrganizationByIdPath;
 };
 
 export type ListProjectsResult = Project[];
@@ -81,9 +159,38 @@ export type CreateProjectVariables = {
     body: CreateProjectBody;
 };
 
+export type GetProjectByIdResult = Project;
+
+export type GetProjectByIdPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type GetProjectByIdVariables = {
+    path: GetProjectByIdPath;
+};
+
+export type DeleteProjectResult = void;
+
+export type DeleteProjectPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type DeleteProjectVariables = {
+    path: DeleteProjectPath;
+};
+
 export type ListCloudFunctionsResult = CloudFunction[];
 
 export type ListCloudFunctionsPath = {
+    /**
+     * @format uuid
+     */
     projectId: string;
 };
 
@@ -94,6 +201,9 @@ export type ListCloudFunctionsVariables = {
 export type CreateCloudFunctionResult = CloudFunction;
 
 export type CreateCloudFunctionPath = {
+    /**
+     * @format uuid
+     */
     projectId: string;
 };
 
@@ -104,13 +214,109 @@ export type CreateCloudFunctionVariables = {
     body: CreateCloudFunctionBody;
 };
 
+export type GetGraphResult = Graph;
+
+export type GetGraphPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type GetGraphVariables = {
+    path: GetGraphPath;
+};
+
+export type CreateGraphNodeResult = Graph_Event;
+
+export type CreateGraphNodePath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type CreateGraphNodeBody = Create_GraphNode;
+
+export type CreateGraphNodeVariables = {
+    path: CreateGraphNodePath;
+    body: CreateGraphNodeBody;
+};
+
+export type GetGraphEventsResult = Graph_Event[];
+
+export type GetGraphEventsPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type GetGraphEventsQuery = {
+    /**
+     * @format unix-milli
+     */
+    since: number;
+};
+
+export type GetGraphEventsVariables = {
+    path: GetGraphEventsPath;
+    query: GetGraphEventsQuery;
+};
+
+export type ListUsersResult = User[];
+
+export type ListUsersQuery = {
+    has_org?: boolean;
+    q?: string;
+};
+
+export type ListUsersVariables = {
+    query?: ListUsersQuery;
+};
+
+export type GetUserByIdResult = User;
+
+export type GetUserByIdPath = {
+    userId: string;
+};
+
+export type GetUserByIdVariables = {
+    path: GetUserByIdPath;
+};
+
+export type GetUserOrganizationResult = Organization;
+
+export type GetUserOrganizationPath = {
+    userId: string;
+};
+
+export type GetUserOrganizationVariables = {
+    path: GetUserOrganizationPath;
+};
+
+export type SetUserOrganizationResult = Organization;
+
+export type SetUserOrganizationPath = {
+    userId: string;
+};
+
+export type SetUserOrganizationBody = Set_UserOrganization;
+
+export type SetUserOrganizationVariables = {
+    path: SetUserOrganizationPath;
+    body: SetUserOrganizationBody;
+};
+
 /**
  * Per-operation `args`/`result` shapes (plus `kind: 'sse'` for event streams) — the
  * type-level companion of `OPERATIONS` that gives `createClient<Ops>` its typed methods.
  */
 export type Ops = {
     listOrganizations: {
-        args: {};
+        args: {
+            query?: ListOrganizationsQuery;
+        };
         result: ListOrganizationsResult;
     };
     createOrganization: {
@@ -118,6 +324,12 @@ export type Ops = {
             body: CreateOrganizationBody;
         };
         result: CreateOrganizationResult;
+    };
+    getOrganizationById: {
+        args: {
+            path: GetOrganizationByIdPath;
+        };
+        result: GetOrganizationByIdResult;
     };
     listProjects: {
         args: {
@@ -130,6 +342,18 @@ export type Ops = {
             body: CreateProjectBody;
         };
         result: CreateProjectResult;
+    };
+    getProjectById: {
+        args: {
+            path: GetProjectByIdPath;
+        };
+        result: GetProjectByIdResult;
+    };
+    deleteProject: {
+        args: {
+            path: DeleteProjectPath;
+        };
+        result: DeleteProjectResult;
     };
     listCloudFunctions: {
         args: {
@@ -144,6 +368,51 @@ export type Ops = {
         };
         result: CreateCloudFunctionResult;
     };
+    getGraph: {
+        args: {
+            path: GetGraphPath;
+        };
+        result: GetGraphResult;
+    };
+    createGraphNode: {
+        args: {
+            path: CreateGraphNodePath;
+            body: CreateGraphNodeBody;
+        };
+        result: CreateGraphNodeResult;
+    };
+    getGraphEvents: {
+        args: {
+            path: GetGraphEventsPath;
+            query: GetGraphEventsQuery;
+        };
+        result: GetGraphEventsResult;
+    };
+    listUsers: {
+        args: {
+            query?: ListUsersQuery;
+        };
+        result: ListUsersResult;
+    };
+    getUserById: {
+        args: {
+            path: GetUserByIdPath;
+        };
+        result: GetUserByIdResult;
+    };
+    getUserOrganization: {
+        args: {
+            path: GetUserOrganizationPath;
+        };
+        result: GetUserOrganizationResult;
+    };
+    setUserOrganization: {
+        args: {
+            path: SetUserOrganizationPath;
+            body: SetUserOrganizationBody;
+        };
+        result: SetUserOrganizationResult;
+    };
 };
 
 /**
@@ -152,12 +421,22 @@ export type Ops = {
  * tags) for cache keys, tracing span names, and request logging.
  */
 export const OPERATIONS = {
-    listOrganizations: { id: "listOrganizations", method: "GET", path: "/api/organizations" },
+    listOrganizations: { id: "listOrganizations", method: "GET", path: "/api/organizations", params: [{ name: "q", in: "query" }] },
     createOrganization: { id: "createOrganization", method: "POST", path: "/api/organizations", body: { contentType: "application/json" } },
+    getOrganizationById: { id: "getOrganizationById", method: "GET", path: "/api/organizations/{orgId}", params: [{ name: "orgId", in: "path" }] },
     listProjects: { id: "listProjects", method: "GET", path: "/api/projects", params: [{ name: "all", in: "query" }] },
     createProject: { id: "createProject", method: "POST", path: "/api/projects", body: { contentType: "application/json" } },
+    getProjectById: { id: "getProjectById", method: "GET", path: "/api/projects/{projectId}", params: [{ name: "projectId", in: "path" }] },
+    deleteProject: { id: "deleteProject", method: "DELETE", path: "/api/projects/{projectId}", params: [{ name: "projectId", in: "path" }], responseKind: "void" },
     listCloudFunctions: { id: "listCloudFunctions", method: "GET", path: "/api/projects/{projectId}/cloudfunctions", params: [{ name: "projectId", in: "path" }] },
-    createCloudFunction: { id: "createCloudFunction", method: "POST", path: "/api/projects/{projectId}/cloudfunctions", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } }
+    createCloudFunction: { id: "createCloudFunction", method: "POST", path: "/api/projects/{projectId}/cloudfunctions", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
+    getGraph: { id: "getGraph", method: "GET", path: "/api/projects/{projectId}/graph", params: [{ name: "projectId", in: "path" }] },
+    createGraphNode: { id: "createGraphNode", method: "POST", path: "/api/projects/{projectId}/graph/nodes", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
+    getGraphEvents: { id: "getGraphEvents", method: "GET", path: "/api/projects/{projectId}/graph/events", params: [{ name: "projectId", in: "path" }, { name: "since", in: "query" }] },
+    listUsers: { id: "listUsers", method: "GET", path: "/api/users", params: [{ name: "has_org", in: "query" }, { name: "q", in: "query" }] },
+    getUserById: { id: "getUserById", method: "GET", path: "/api/users/{userId}", params: [{ name: "userId", in: "path" }] },
+    getUserOrganization: { id: "getUserOrganization", method: "GET", path: "/api/users/{userId}/organization", params: [{ name: "userId", in: "path" }] },
+    setUserOrganization: { id: "setUserOrganization", method: "PUT", path: "/api/users/{userId}/organization", params: [{ name: "userId", in: "path" }], body: { contentType: "application/json" } }
 } as const satisfies Record<string, OperationDescriptor>;
 
 export type OperationId = (typeof OPERATIONS)[keyof typeof OPERATIONS]["id"];
@@ -1732,4 +2011,4 @@ export function createClient<
 export const client = createClient<Ops, OperationId, OperationPath, string>(OPERATIONS, { serverUrl: "http://localhost:3000", clientHeader: "redocly-client-generator" });
 
 export const { configure, use } = client;
-export const { listOrganizations, createOrganization, listProjects, createProject, listCloudFunctions, createCloudFunction } = client;
+export const { listOrganizations, createOrganization, getOrganizationById, listProjects, createProject, getProjectById, deleteProject, listCloudFunctions, createCloudFunction, getGraph, createGraphNode, getGraphEvents, listUsers, getUserById, getUserOrganization, setUserOrganization } = client;

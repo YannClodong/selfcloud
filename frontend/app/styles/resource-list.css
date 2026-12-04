@@ -1,0 +1,26 @@
+.resource-list {
+    @apply list-none p-0 m-0;
+}
+
+.resource-list> li.clickable {
+    @apply cursor-pointer hover:bg-blue-100;
+}
+
+.resource-list> li.clickable:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    color: var(--color-accent);
+}
+
+.resource-list> li {
+    @apply flex justify-between w-full border-2 border-y-1 border-blue-200 px-3 p-2;
+}
+.resource-list> li:first-child {
+    @apply rounded-t-md border-t-2;
+}
+.resource-list> li:last-child {
+    @apply rounded-b-md border-b-2;
+}
+
+.resource-list> li> .delete {
+    @apply bg-red-900 text-white px-2 py-0 rounded;
+}

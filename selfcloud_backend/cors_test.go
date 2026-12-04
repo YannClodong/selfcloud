@@ -15,6 +15,9 @@ func TestCorsMiddlewareAllowsFrontendCredentials(t *testing.T) {
 			}))
 			request := httptest.NewRequest(method, "/api/projects", nil)
 			request.Header.Set("Origin", "http://localhost:5173")
+			if method == http.MethodOptions {
+				request.Header.Set("sec-fetch-mode", "cors")
+			}
 			response := httptest.NewRecorder()
 
 			handler.ServeHTTP(response, request)
