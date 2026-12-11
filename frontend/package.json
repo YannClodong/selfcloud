@@ -11,6 +11,8 @@
   "dependencies": {
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
+    "@react-rxjs/core": "^0.10.8",
+    "@react-rxjs/utils": "^0.9.7",
     "axios": "^1.21.1",
     "cytoscape": "^3.35.0",
     "isbot": "^5.1.36",

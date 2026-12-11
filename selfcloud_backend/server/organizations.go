@@ -15,7 +15,7 @@ func (h *ServerHandler) ListOrganizations(ctx context.Context, params server_gen
 		return nil, err
 	}
 	if !hasScope {
-		return &server_gen.ApiError{Code: 403, Error: "not habilitated to manage organizations"}, nil
+		return &server_gen.SelfcloudError{Code: 403, Error: "not habilitated to manage organizations"}, nil
 	}
 
 	filters := []database_organizations.OrganizationFilter{}
@@ -25,7 +25,7 @@ func (h *ServerHandler) ListOrganizations(ctx context.Context, params server_gen
 
 	organizations, err := h.Services.Repositories.OrganizationRepository.ListOrganizations(ctx, filters...)
 	if err != nil {
-		return &server_gen.ApiError{Code: 500, Error: "internal server error"}, nil
+		return &server_gen.SelfcloudError{Code: 500, Error: "internal server error"}, nil
 	}
 
 	result := make(server_gen.ListOrganizationsOKApplicationJSON, len(organizations))

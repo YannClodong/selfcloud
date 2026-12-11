@@ -1,5 +1,5 @@
 import { createContext, useState, useContext } from "react";
-import type { Project } from "~/services/api.client";
+import type { Project } from "~/services/api.generated";
 
 export type ProjectState = {
     currentProject: Project | null

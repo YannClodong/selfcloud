@@ -20,16 +20,16 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '403':
       description: Not habilitated to get organization
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '400':
       description: Organization ID invalid
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'

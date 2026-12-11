@@ -11,74 +11,259 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
+// Encode encodes AddUserToProjectBadRequest as json.
+func (s *AddUserToProjectBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddUserToProjectBadRequest from json.
+func (s *AddUserToProjectBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddUserToProjectBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes AddUserToProjectConflict as json.
+func (s *AddUserToProjectConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddUserToProjectConflict from json.
+func (s *AddUserToProjectConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectConflict to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddUserToProjectConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes AddUserToProjectForbidden as json.
+func (s *AddUserToProjectForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddUserToProjectForbidden from json.
+func (s *AddUserToProjectForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectForbidden to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddUserToProjectForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes AddUserToProjectNotFound as json.
+func (s *AddUserToProjectNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddUserToProjectNotFound from json.
+func (s *AddUserToProjectNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddUserToProjectNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes AddUserToProjectOKApplicationJSON as json.
+func (s AddUserToProjectOKApplicationJSON) Encode(e *jx.Encoder) {
+	unwrapped := []ProjectUser(s)
+
+	e.ArrStart()
+	for _, elem := range unwrapped {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+}
+
+// Decode decodes AddUserToProjectOKApplicationJSON from json.
+func (s *AddUserToProjectOKApplicationJSON) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectOKApplicationJSON to nil")
+	}
+	var unwrapped []ProjectUser
+	if err := func() error {
+		unwrapped = make([]ProjectUser, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem ProjectUser
+			if err := elem.Decode(d); err != nil {
+				return err
+			}
+			unwrapped = append(unwrapped, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectOKApplicationJSON(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s AddUserToProjectOKApplicationJSON) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectOKApplicationJSON) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode implements json.Marshaler.
-func (s *ApiError) Encode(e *jx.Encoder) {
+func (s *AddUserToProjectReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s *ApiError) encodeFields(e *jx.Encoder) {
+func (s *AddUserToProjectReq) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("code")
-		e.Int(s.Code)
-	}
-	{
-		e.FieldStart("error")
-		e.Str(s.Error)
+		e.FieldStart("id")
+		e.Str(s.ID)
 	}
 }
 
-var jsonFieldsNameOfApiError = [2]string{
-	0: "code",
-	1: "error",
+var jsonFieldsNameOfAddUserToProjectReq = [1]string{
+	0: "id",
 }
 
-// Decode decodes ApiError from json.
-func (s *ApiError) Decode(d *jx.Decoder) error {
+// Decode decodes AddUserToProjectReq from json.
+func (s *AddUserToProjectReq) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ApiError to nil")
+		return errors.New("invalid: unable to decode AddUserToProjectReq to nil")
 	}
 	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "code":
+		case "id":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Int()
-				s.Code = int(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"code\"")
-			}
-		case "error":
-			requiredBitSet[0] |= 1 << 1
-			if err := func() error {
 				v, err := d.Str()
-				s.Error = string(v)
+				s.ID = string(v)
 				if err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
+				return errors.Wrap(err, "decode field \"id\"")
 			}
 		default:
 			return d.Skip()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ApiError")
+		return errors.Wrap(err, "decode AddUserToProjectReq")
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -90,8 +275,8 @@ func (s *ApiError) Decode(d *jx.Decoder) error {
 				bitIdx := bits.TrailingZeros8(result)
 				fieldIdx := i*8 + bitIdx
 				var name string
-				if fieldIdx < len(jsonFieldsNameOfApiError) {
-					name = jsonFieldsNameOfApiError[fieldIdx]
+				if fieldIdx < len(jsonFieldsNameOfAddUserToProjectReq) {
+					name = jsonFieldsNameOfAddUserToProjectReq[fieldIdx]
 				} else {
 					name = strconv.Itoa(fieldIdx)
 				}
@@ -112,14 +297,52 @@ func (s *ApiError) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *ApiError) MarshalJSON() ([]byte, error) {
+func (s *AddUserToProjectReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ApiError) UnmarshalJSON(data []byte) error {
+func (s *AddUserToProjectReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes AddUserToProjectUnauthorized as json.
+func (s *AddUserToProjectUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddUserToProjectUnauthorized from json.
+func (s *AddUserToProjectUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddUserToProjectUnauthorized to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddUserToProjectUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddUserToProjectUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddUserToProjectUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -516,7 +739,7 @@ func (s *CreateGraphNode) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateGraphNodeBadRequest as json.
 func (s *CreateGraphNodeBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -526,7 +749,7 @@ func (s *CreateGraphNodeBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateGraphNodeBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -554,7 +777,7 @@ func (s *CreateGraphNodeBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateGraphNodeNotFound as json.
 func (s *CreateGraphNodeNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -564,7 +787,7 @@ func (s *CreateGraphNodeNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateGraphNodeNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -705,7 +928,7 @@ func (s *CreateOrganization) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateOrganizationBadRequest as json.
 func (s *CreateOrganizationBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -715,7 +938,7 @@ func (s *CreateOrganizationBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateOrganizationBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -743,7 +966,7 @@ func (s *CreateOrganizationBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateOrganizationForbidden as json.
 func (s *CreateOrganizationForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -753,7 +976,7 @@ func (s *CreateOrganizationForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateOrganizationForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -911,7 +1134,7 @@ func (s *CreateProject) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateProjectBadRequest as json.
 func (s *CreateProjectBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -921,7 +1144,7 @@ func (s *CreateProjectBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateProjectBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -947,9 +1170,47 @@ func (s *CreateProjectBadRequest) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes CreateProjectConflict as json.
+func (s *CreateProjectConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CreateProjectConflict from json.
+func (s *CreateProjectConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateProjectConflict to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CreateProjectConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateProjectConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateProjectConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes CreateProjectForbidden as json.
 func (s *CreateProjectForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -959,7 +1220,7 @@ func (s *CreateProjectForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateProjectForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -987,7 +1248,7 @@ func (s *CreateProjectForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes CreateProjectNotFound as json.
 func (s *CreateProjectNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -997,7 +1258,7 @@ func (s *CreateProjectNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CreateProjectNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1025,7 +1286,7 @@ func (s *CreateProjectNotFound) UnmarshalJSON(data []byte) error {
 
 // Encode encodes DeleteProjectBadRequest as json.
 func (s *DeleteProjectBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1035,7 +1296,7 @@ func (s *DeleteProjectBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode DeleteProjectBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1063,7 +1324,7 @@ func (s *DeleteProjectBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes DeleteProjectForbidden as json.
 func (s *DeleteProjectForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1073,7 +1334,7 @@ func (s *DeleteProjectForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode DeleteProjectForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1101,7 +1362,7 @@ func (s *DeleteProjectForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes DeleteProjectNotFound as json.
 func (s *DeleteProjectNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1111,7 +1372,7 @@ func (s *DeleteProjectNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode DeleteProjectNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1139,7 +1400,7 @@ func (s *DeleteProjectNotFound) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetGraphBadRequest as json.
 func (s *GetGraphBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1149,7 +1410,7 @@ func (s *GetGraphBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetGraphBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1177,7 +1438,7 @@ func (s *GetGraphBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetGraphEventsBadRequest as json.
 func (s *GetGraphEventsBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1187,7 +1448,7 @@ func (s *GetGraphEventsBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetGraphEventsBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1215,7 +1476,7 @@ func (s *GetGraphEventsBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetGraphEventsNotFound as json.
 func (s *GetGraphEventsNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1225,7 +1486,7 @@ func (s *GetGraphEventsNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetGraphEventsNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1303,7 +1564,7 @@ func (s *GetGraphEventsOKApplicationJSON) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetGraphNotFound as json.
 func (s *GetGraphNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1313,7 +1574,7 @@ func (s *GetGraphNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetGraphNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1341,7 +1602,7 @@ func (s *GetGraphNotFound) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetOrganizationByIdBadRequest as json.
 func (s *GetOrganizationByIdBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1351,7 +1612,7 @@ func (s *GetOrganizationByIdBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetOrganizationByIdBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1379,7 +1640,7 @@ func (s *GetOrganizationByIdBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetOrganizationByIdForbidden as json.
 func (s *GetOrganizationByIdForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1389,7 +1650,7 @@ func (s *GetOrganizationByIdForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetOrganizationByIdForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1417,7 +1678,7 @@ func (s *GetOrganizationByIdForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetOrganizationByIdNotFound as json.
 func (s *GetOrganizationByIdNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1427,7 +1688,7 @@ func (s *GetOrganizationByIdNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetOrganizationByIdNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1455,7 +1716,7 @@ func (s *GetOrganizationByIdNotFound) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetProjectByIdBadRequest as json.
 func (s *GetProjectByIdBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1465,7 +1726,7 @@ func (s *GetProjectByIdBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetProjectByIdBadRequest to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1493,7 +1754,7 @@ func (s *GetProjectByIdBadRequest) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetProjectByIdForbidden as json.
 func (s *GetProjectByIdForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1503,7 +1764,7 @@ func (s *GetProjectByIdForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetProjectByIdForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1531,7 +1792,7 @@ func (s *GetProjectByIdForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetProjectByIdNotFound as json.
 func (s *GetProjectByIdNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1541,7 +1802,7 @@ func (s *GetProjectByIdNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetProjectByIdNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1567,9 +1828,211 @@ func (s *GetProjectByIdNotFound) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes GetProjectUsersBadRequest as json.
+func (s *GetProjectUsersBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes GetProjectUsersBadRequest from json.
+func (s *GetProjectUsersBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetProjectUsersBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = GetProjectUsersBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetProjectUsersBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetProjectUsersBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetProjectUsersForbidden as json.
+func (s *GetProjectUsersForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes GetProjectUsersForbidden from json.
+func (s *GetProjectUsersForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetProjectUsersForbidden to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = GetProjectUsersForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetProjectUsersForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetProjectUsersForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetProjectUsersNotFound as json.
+func (s *GetProjectUsersNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes GetProjectUsersNotFound from json.
+func (s *GetProjectUsersNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetProjectUsersNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = GetProjectUsersNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetProjectUsersNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetProjectUsersNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetProjectUsersOKApplicationJSON as json.
+func (s GetProjectUsersOKApplicationJSON) Encode(e *jx.Encoder) {
+	unwrapped := []ProjectUser(s)
+
+	e.ArrStart()
+	for _, elem := range unwrapped {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+}
+
+// Decode decodes GetProjectUsersOKApplicationJSON from json.
+func (s *GetProjectUsersOKApplicationJSON) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetProjectUsersOKApplicationJSON to nil")
+	}
+	var unwrapped []ProjectUser
+	if err := func() error {
+		unwrapped = make([]ProjectUser, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem ProjectUser
+			if err := elem.Decode(d); err != nil {
+				return err
+			}
+			unwrapped = append(unwrapped, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = GetProjectUsersOKApplicationJSON(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetProjectUsersOKApplicationJSON) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetProjectUsersOKApplicationJSON) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetProjectUsersUnauthorized as json.
+func (s *GetProjectUsersUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes GetProjectUsersUnauthorized from json.
+func (s *GetProjectUsersUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetProjectUsersUnauthorized to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = GetProjectUsersUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetProjectUsersUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetProjectUsersUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes GetUserByIdForbidden as json.
 func (s *GetUserByIdForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1579,7 +2042,7 @@ func (s *GetUserByIdForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetUserByIdForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1607,7 +2070,7 @@ func (s *GetUserByIdForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetUserByIdNotFound as json.
 func (s *GetUserByIdNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1617,7 +2080,7 @@ func (s *GetUserByIdNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetUserByIdNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1645,7 +2108,7 @@ func (s *GetUserByIdNotFound) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetUserOrganizationForbidden as json.
 func (s *GetUserOrganizationForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1655,7 +2118,7 @@ func (s *GetUserOrganizationForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetUserOrganizationForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -1683,7 +2146,7 @@ func (s *GetUserOrganizationForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes GetUserOrganizationNotFound as json.
 func (s *GetUserOrganizationNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -1693,7 +2156,7 @@ func (s *GetUserOrganizationNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetUserOrganizationNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -2956,6 +3419,573 @@ func (s *Project) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *ProjectUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ProjectUser) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+}
+
+var jsonFieldsNameOfProjectUser = [2]string{
+	0: "id",
+	1: "name",
+}
+
+// Decode decodes ProjectUser from json.
+func (s *ProjectUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ProjectUser to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ProjectUser")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfProjectUser) {
+					name = jsonFieldsNameOfProjectUser[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ProjectUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ProjectUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RemoveUserFromProjectForbidden as json.
+func (s *RemoveUserFromProjectForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RemoveUserFromProjectForbidden from json.
+func (s *RemoveUserFromProjectForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RemoveUserFromProjectForbidden to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RemoveUserFromProjectForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RemoveUserFromProjectForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RemoveUserFromProjectForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RemoveUserFromProjectNotFound as json.
+func (s *RemoveUserFromProjectNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RemoveUserFromProjectNotFound from json.
+func (s *RemoveUserFromProjectNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RemoveUserFromProjectNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RemoveUserFromProjectNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RemoveUserFromProjectNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RemoveUserFromProjectNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RemoveUserFromProjectOKApplicationJSON as json.
+func (s RemoveUserFromProjectOKApplicationJSON) Encode(e *jx.Encoder) {
+	unwrapped := []ProjectUser(s)
+
+	e.ArrStart()
+	for _, elem := range unwrapped {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+}
+
+// Decode decodes RemoveUserFromProjectOKApplicationJSON from json.
+func (s *RemoveUserFromProjectOKApplicationJSON) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RemoveUserFromProjectOKApplicationJSON to nil")
+	}
+	var unwrapped []ProjectUser
+	if err := func() error {
+		unwrapped = make([]ProjectUser, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem ProjectUser
+			if err := elem.Decode(d); err != nil {
+				return err
+			}
+			unwrapped = append(unwrapped, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RemoveUserFromProjectOKApplicationJSON(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s RemoveUserFromProjectOKApplicationJSON) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RemoveUserFromProjectOKApplicationJSON) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RemoveUserFromProjectUnauthorized as json.
+func (s *RemoveUserFromProjectUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RemoveUserFromProjectUnauthorized from json.
+func (s *RemoveUserFromProjectUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RemoveUserFromProjectUnauthorized to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RemoveUserFromProjectUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RemoveUserFromProjectUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RemoveUserFromProjectUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *SelfcloudError) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *SelfcloudError) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("code")
+		e.Int(s.Code)
+	}
+	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+	{
+		if s.Reasons != nil {
+			e.FieldStart("reasons")
+			e.ArrStart()
+			for _, elem := range s.Reasons {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfSelfcloudError = [3]string{
+	0: "code",
+	1: "error",
+	2: "reasons",
+}
+
+// Decode decodes SelfcloudError from json.
+func (s *SelfcloudError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SelfcloudError to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "code":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int()
+				s.Code = int(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"code\"")
+			}
+		case "error":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		case "reasons":
+			if err := func() error {
+				s.Reasons = make([]SelfcloudErrorReasonsItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem SelfcloudErrorReasonsItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Reasons = append(s.Reasons, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"reasons\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode SelfcloudError")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfSelfcloudError) {
+					name = jsonFieldsNameOfSelfcloudError[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SelfcloudError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SelfcloudError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *SelfcloudErrorReasonsItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *SelfcloudErrorReasonsItem) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		if s.Field.Set {
+			e.FieldStart("field")
+			s.Field.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfSelfcloudErrorReasonsItem = [2]string{
+	0: "type",
+	1: "field",
+}
+
+// Decode decodes SelfcloudErrorReasonsItem from json.
+func (s *SelfcloudErrorReasonsItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SelfcloudErrorReasonsItem to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "type":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "field":
+			if err := func() error {
+				s.Field.Reset()
+				if err := s.Field.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"field\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode SelfcloudErrorReasonsItem")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfSelfcloudErrorReasonsItem) {
+					name = jsonFieldsNameOfSelfcloudErrorReasonsItem[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SelfcloudErrorReasonsItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SelfcloudErrorReasonsItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SelfcloudErrorReasonsItemType as json.
+func (s SelfcloudErrorReasonsItemType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes SelfcloudErrorReasonsItemType from json.
+func (s *SelfcloudErrorReasonsItemType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SelfcloudErrorReasonsItemType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch SelfcloudErrorReasonsItemType(v) {
+	case SelfcloudErrorReasonsItemTypeDuplicate:
+		*s = SelfcloudErrorReasonsItemTypeDuplicate
+	default:
+		*s = SelfcloudErrorReasonsItemType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s SelfcloudErrorReasonsItemType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SelfcloudErrorReasonsItemType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *SetUserOrganization) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -3053,7 +4083,7 @@ func (s *SetUserOrganization) UnmarshalJSON(data []byte) error {
 
 // Encode encodes SetUserOrganizationForbidden as json.
 func (s *SetUserOrganizationForbidden) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -3063,7 +4093,7 @@ func (s *SetUserOrganizationForbidden) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode SetUserOrganizationForbidden to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -3091,7 +4121,7 @@ func (s *SetUserOrganizationForbidden) UnmarshalJSON(data []byte) error {
 
 // Encode encodes SetUserOrganizationNotFound as json.
 func (s *SetUserOrganizationNotFound) Encode(e *jx.Encoder) {
-	unwrapped := (*ApiError)(s)
+	unwrapped := (*SelfcloudError)(s)
 
 	unwrapped.Encode(e)
 }
@@ -3101,7 +4131,7 @@ func (s *SetUserOrganizationNotFound) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode SetUserOrganizationNotFound to nil")
 	}
-	var unwrapped ApiError
+	var unwrapped SelfcloudError
 	if err := func() error {
 		if err := unwrapped.Decode(d); err != nil {
 			return err
@@ -3123,6 +4153,195 @@ func (s *SetUserOrganizationNotFound) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *SetUserOrganizationNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateGraphNodePositionBadRequest as json.
+func (s *UpdateGraphNodePositionBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes UpdateGraphNodePositionBadRequest from json.
+func (s *UpdateGraphNodePositionBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateGraphNodePositionBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = UpdateGraphNodePositionBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateGraphNodePositionBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateGraphNodePositionBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateGraphNodePositionNotFound as json.
+func (s *UpdateGraphNodePositionNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes UpdateGraphNodePositionNotFound from json.
+func (s *UpdateGraphNodePositionNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateGraphNodePositionNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = UpdateGraphNodePositionNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateGraphNodePositionNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateGraphNodePositionNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateGraphNodePositionReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateGraphNodePositionReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("positionX")
+		e.Float64(s.PositionX)
+	}
+	{
+		e.FieldStart("positionY")
+		e.Float64(s.PositionY)
+	}
+}
+
+var jsonFieldsNameOfUpdateGraphNodePositionReq = [2]string{
+	0: "positionX",
+	1: "positionY",
+}
+
+// Decode decodes UpdateGraphNodePositionReq from json.
+func (s *UpdateGraphNodePositionReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateGraphNodePositionReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "positionX":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.PositionX = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"positionX\"")
+			}
+		case "positionY":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.PositionY = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"positionY\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateGraphNodePositionReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateGraphNodePositionReq) {
+					name = jsonFieldsNameOfUpdateGraphNodePositionReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateGraphNodePositionReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateGraphNodePositionReq) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

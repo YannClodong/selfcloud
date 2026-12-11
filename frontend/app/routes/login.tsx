@@ -1,6 +1,6 @@
 import { IfLoggedIn, useAuth, useSession } from "~/state/auth.context" 
 import Button from "~/components/button"
-import type { Session } from "~/services/api.client"
+import type { Session } from "~/services/api.generated"
 import Scaffold from "~/components/scaffold"
 import NavBar from "~/components/navbar"
 import { useEffect, useState } from "react"

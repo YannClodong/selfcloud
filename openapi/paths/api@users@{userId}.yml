@@ -18,10 +18,10 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '403':
       description: Not habilitated to get user
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'

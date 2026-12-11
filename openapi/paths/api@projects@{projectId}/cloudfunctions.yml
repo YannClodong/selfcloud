@@ -22,7 +22,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/ApiError.yml'
+            $ref: '../../components/schemas/SelfcloudError.yml'
 
 post:
   operationId: createCloudFunction
@@ -52,5 +52,5 @@ post:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/ApiError.yml'
+            $ref: '../../components/schemas/SelfcloudError.yml'
 

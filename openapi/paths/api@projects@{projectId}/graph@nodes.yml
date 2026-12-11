@@ -26,10 +26,10 @@ post:
       content:
         application/json:
           schema:
-            $ref: "../../components/schemas/ApiError.yml"
+            $ref: "../../components/schemas/SelfcloudError.yml"
     '404':
       description: Project not found
       content:
         application/json:
           schema:
-            $ref: "../../components/schemas/ApiError.yml"
+            $ref: "../../components/schemas/SelfcloudError.yml"

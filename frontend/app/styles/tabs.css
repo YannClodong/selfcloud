@@ -37,6 +37,11 @@
   opacity: 0.45;
 }
 
+.tabs-header > .tab-button.active {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  color: var(--color-on-accent);
+}
+
 .tabs-content {
   display: flex;
   min-height: 12rem;

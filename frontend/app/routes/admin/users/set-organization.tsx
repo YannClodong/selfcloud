@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { OrganizationFieldComponent } from "~/components/fields/organization_field";
-import UserFieldComponent from "~/components/fields/user_field";
+import UserField from "~/components/fields/user_field";
 import Scaffold from "~/components/scaffold";
 import { client } from "~/services/api";
 import type { User, Organization } from "~/services/api";
@@ -45,7 +45,7 @@ export default function AssignUserOrganization() {
             <Scaffold>
                 <h1>Assign User to Organization</h1>
                 <form onSubmit={submitForm}>
-                    <UserFieldComponent
+                    <UserField
                         userId={user?.id ?? ""}
                         onChange={(user) => setUser(user)}
                         error={userError} />

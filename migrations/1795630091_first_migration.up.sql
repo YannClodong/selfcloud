@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS user_projects_habilitations (
     user_id UUID NOT NULL,
     project_id UUID NOT NULL,
+    PRIMARY KEY (user_id, project_id),
     habilitation VARCHAR(255) NOT NULL,
     CONSTRAINT fk_user_projects_habilitations_user_id
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,

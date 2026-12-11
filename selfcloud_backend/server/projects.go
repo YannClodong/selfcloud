@@ -7,7 +7,9 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
+	database_errors "github.com/YannClodong/selfcloud/selfcloud_backend/database/errors"
 	database_projects "github.com/YannClodong/selfcloud/selfcloud_backend/database/projects"
+	database_user_project_habilitations "github.com/YannClodong/selfcloud/selfcloud_backend/database/user_project_habilitations"
 	"github.com/YannClodong/selfcloud/selfcloud_backend/server_gen"
 	"github.com/YannClodong/selfcloud/selfcloud_backend/services"
 	"github.com/YannClodong/selfcloud/selfcloud_backend/utils"
@@ -19,6 +21,14 @@ func (h *ServerHandler) ListProjects(ctx context.Context, params server_gen.List
 	// Retrieve projects
 	var err error
 	var projects []database_projects.ProjectEntity
+
+	var projectFilters []database_projects.ProjectFilter
+	var projectHabilitationFilters []database_user_project_habilitations.ProjectHabilitationFilter
+	if params.Q.Set {
+		projectFilters = append(projectFilters, database_projects.NewSearchProjectFilter(params.Q.Value))
+		projectHabilitationFilters = append(projectHabilitationFilters, database_user_project_habilitations.NewSearchProjectHabilitationFilter(params.Q.Value))
+	}
+
 	if params.All.Set && params.All.Value {
 		var hasScope bool
 		hasScope, err = services.EnsureScopes(ctx, h.Services.AuthenticationService, h.Services.Config.Scopes.ManageProjects)
@@ -26,16 +36,16 @@ func (h *ServerHandler) ListProjects(ctx context.Context, params server_gen.List
 			return nil, err
 		}
 		if !hasScope {
-			return &server_gen.ApiError{Code: 403, Error: "not habilitated to manage projects"}, nil
+			return &server_gen.SelfcloudError{Code: 403, Error: "not habilitated to manage projects"}, nil
 		}
-		projects, err = h.Services.Repositories.ProjectRepository.ListProjects(ctx)
+		projects, err = h.Services.Repositories.ProjectRepository.ListProjects(ctx, projectFilters...)
 	} else {
 		var session *services.SessionData
 		session, err = h.Services.AuthenticationService.GetSessionData(ctx)
 		if err != nil {
 			return nil, err
 		}
-		projects, err = h.Services.Repositories.UserProjectHabilitationRepository.GetUserProjects(session.Sub)
+		projects, err = h.Services.Repositories.UserProjectHabilitationRepository.GetUserProjects(session.Sub, projectHabilitationFilters...)
 	}
 	if err != nil {
 		return nil, err
@@ -77,6 +87,9 @@ func (h *ServerHandler) CreateProject(ctx context.Context, req *server_gen.Creat
 	}
 	err = h.Services.Repositories.ProjectRepository.CreateProject(ctx, &project)
 	if err != nil {
+		if errors.Is(err, database_errors.ErrDuplicateProjectName) {
+			return &server_gen.CreateProjectConflict{Code: 409, Error: "project already exists with the same name within the organization"}, nil
+		}
 		return nil, err
 	}
 

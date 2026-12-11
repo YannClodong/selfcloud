@@ -27,12 +27,14 @@ export default function AdminProjects() {
         <RequireScopes scopes={["selfcloud:projects"]} optionals={["selfcloud:organizations"]}>
             <Scaffold noContainer={true}>
                 <Container solid={false}>
-                    <Tabs elements={adminTabs}>
+                    <Tabs elements={adminTabs} actual="projects">
                         <h1>Admin Projects</h1>
                         <ResourceList
                             resource={projects.map(project => ({ id: project.id, name: project.name }))}
                             deleteAction={handleDeleteProject}
-                            clickAction={(id) => {}}
+                            clickAction={(id) => {
+                                navigate(`./${id}`);
+                            }}
                             className="w-full"
                         />
                         <Button text="Create Project" onClick={() => {

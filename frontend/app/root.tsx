@@ -12,6 +12,8 @@ import { ProjectProvider as ProjectContextProvider } from "./state/project.conte
 import type { Route } from "./+types/root";
 import "./app.css";
 import AuthProvider from "./state/auth.context";
+import { ProjectGraphCollectionContext, ProjectGraphServiceCollectionProvider } from "./state/project_graph";
+import { Subscribe } from "@react-rxjs/core";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -46,7 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const providers = [
-    AuthProvider, 
+    AuthProvider,
     ProjectContextProvider,
   ];
 

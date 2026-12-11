@@ -28,9 +28,9 @@ func (u *UserEntity) TableName() string {
 
 // Both sides of the association live in this package to avoid an import cycle.
 type UserProjectHabilitationEntity struct {
-	UserID       string `gorm:"column:user_id;primaryKey"`
-	ProjectID    string `gorm:"column:project_id;primaryKey"`
-	Habilitation string `gorm:"column:habilitation;not null"`
+	UserID       string    `gorm:"column:user_id;primaryKey"`
+	ProjectID    uuid.UUID `gorm:"column:project_id;primaryKey"`
+	Habilitation string    `gorm:"column:habilitation;not null"`
 
 	Project database_projects.ProjectEntity `gorm:"foreignKey:ProjectID;references:ID"`
 	User    UserEntity                      `gorm:"foreignKey:UserID;references:ID"`

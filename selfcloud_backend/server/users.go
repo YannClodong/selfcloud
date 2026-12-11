@@ -15,7 +15,7 @@ func (s *ServerHandler) ListUsers(ctx context.Context, params server_gen.ListUse
 		return nil, err
 	}
 	if !session.HasScope(s.Services.Config.Scopes.ManageUsers) {
-		return &server_gen.ApiError{Code: 403, Error: "not habilitated to manage users"}, nil
+		return &server_gen.SelfcloudError{Code: 403, Error: "not habilitated to manage users"}, nil
 	}
 
 	filters := []database_users.UserFilter{}

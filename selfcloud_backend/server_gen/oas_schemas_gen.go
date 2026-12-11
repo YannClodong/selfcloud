@@ -2,37 +2,47 @@
 
 package server_gen
 
-// Ref: #/components/schemas/ApiError
-type ApiError struct {
-	Code  int    `json:"code"`
-	Error string `json:"error"`
+import (
+	"github.com/go-faster/errors"
+)
+
+type AddUserToProjectBadRequest SelfcloudError
+
+func (*AddUserToProjectBadRequest) addUserToProjectRes() {}
+
+type AddUserToProjectConflict SelfcloudError
+
+func (*AddUserToProjectConflict) addUserToProjectRes() {}
+
+type AddUserToProjectForbidden SelfcloudError
+
+func (*AddUserToProjectForbidden) addUserToProjectRes() {}
+
+type AddUserToProjectNotFound SelfcloudError
+
+func (*AddUserToProjectNotFound) addUserToProjectRes() {}
+
+type AddUserToProjectOKApplicationJSON []ProjectUser
+
+func (*AddUserToProjectOKApplicationJSON) addUserToProjectRes() {}
+
+type AddUserToProjectReq struct {
+	ID string `json:"id"`
 }
 
-// GetCode returns the value of Code.
-func (s *ApiError) GetCode() int {
-	return s.Code
+// GetID returns the value of ID.
+func (s *AddUserToProjectReq) GetID() string {
+	return s.ID
 }
 
-// GetError returns the value of Error.
-func (s *ApiError) GetError() string {
-	return s.Error
+// SetID sets the value of ID.
+func (s *AddUserToProjectReq) SetID(val string) {
+	s.ID = val
 }
 
-// SetCode sets the value of Code.
-func (s *ApiError) SetCode(val int) {
-	s.Code = val
-}
+type AddUserToProjectUnauthorized SelfcloudError
 
-// SetError sets the value of Error.
-func (s *ApiError) SetError(val string) {
-	s.Error = val
-}
-
-func (*ApiError) createCloudFunctionRes() {}
-func (*ApiError) listCloudFunctionsRes()  {}
-func (*ApiError) listOrganizationsRes()   {}
-func (*ApiError) listProjectsRes()        {}
-func (*ApiError) listUsersRes()           {}
+func (*AddUserToProjectUnauthorized) addUserToProjectRes() {}
 
 // Ref: #/components/schemas/CloudFunction
 type CloudFunction struct {
@@ -147,11 +157,11 @@ func (s *CreateGraphNode) SetPositionY(val float64) {
 	s.PositionY = val
 }
 
-type CreateGraphNodeBadRequest ApiError
+type CreateGraphNodeBadRequest SelfcloudError
 
 func (*CreateGraphNodeBadRequest) createGraphNodeRes() {}
 
-type CreateGraphNodeNotFound ApiError
+type CreateGraphNodeNotFound SelfcloudError
 
 func (*CreateGraphNodeNotFound) createGraphNodeRes() {}
 
@@ -181,11 +191,11 @@ func (s *CreateOrganization) SetDescription(val OptString) {
 	s.Description = val
 }
 
-type CreateOrganizationBadRequest ApiError
+type CreateOrganizationBadRequest SelfcloudError
 
 func (*CreateOrganizationBadRequest) createOrganizationRes() {}
 
-type CreateOrganizationForbidden ApiError
+type CreateOrganizationForbidden SelfcloudError
 
 func (*CreateOrganizationForbidden) createOrganizationRes() {}
 
@@ -226,23 +236,27 @@ func (s *CreateProject) SetOrganizationId(val string) {
 	s.OrganizationId = val
 }
 
-type CreateProjectBadRequest ApiError
+type CreateProjectBadRequest SelfcloudError
 
 func (*CreateProjectBadRequest) createProjectRes() {}
 
-type CreateProjectForbidden ApiError
+type CreateProjectConflict SelfcloudError
+
+func (*CreateProjectConflict) createProjectRes() {}
+
+type CreateProjectForbidden SelfcloudError
 
 func (*CreateProjectForbidden) createProjectRes() {}
 
-type CreateProjectNotFound ApiError
+type CreateProjectNotFound SelfcloudError
 
 func (*CreateProjectNotFound) createProjectRes() {}
 
-type DeleteProjectBadRequest ApiError
+type DeleteProjectBadRequest SelfcloudError
 
 func (*DeleteProjectBadRequest) deleteProjectRes() {}
 
-type DeleteProjectForbidden ApiError
+type DeleteProjectForbidden SelfcloudError
 
 func (*DeleteProjectForbidden) deleteProjectRes() {}
 
@@ -251,19 +265,19 @@ type DeleteProjectNoContent struct{}
 
 func (*DeleteProjectNoContent) deleteProjectRes() {}
 
-type DeleteProjectNotFound ApiError
+type DeleteProjectNotFound SelfcloudError
 
 func (*DeleteProjectNotFound) deleteProjectRes() {}
 
-type GetGraphBadRequest ApiError
+type GetGraphBadRequest SelfcloudError
 
 func (*GetGraphBadRequest) getGraphRes() {}
 
-type GetGraphEventsBadRequest ApiError
+type GetGraphEventsBadRequest SelfcloudError
 
 func (*GetGraphEventsBadRequest) getGraphEventsRes() {}
 
-type GetGraphEventsNotFound ApiError
+type GetGraphEventsNotFound SelfcloudError
 
 func (*GetGraphEventsNotFound) getGraphEventsRes() {}
 
@@ -271,47 +285,67 @@ type GetGraphEventsOKApplicationJSON []GraphEvent
 
 func (*GetGraphEventsOKApplicationJSON) getGraphEventsRes() {}
 
-type GetGraphNotFound ApiError
+type GetGraphNotFound SelfcloudError
 
 func (*GetGraphNotFound) getGraphRes() {}
 
-type GetOrganizationByIdBadRequest ApiError
+type GetOrganizationByIdBadRequest SelfcloudError
 
 func (*GetOrganizationByIdBadRequest) getOrganizationByIdRes() {}
 
-type GetOrganizationByIdForbidden ApiError
+type GetOrganizationByIdForbidden SelfcloudError
 
 func (*GetOrganizationByIdForbidden) getOrganizationByIdRes() {}
 
-type GetOrganizationByIdNotFound ApiError
+type GetOrganizationByIdNotFound SelfcloudError
 
 func (*GetOrganizationByIdNotFound) getOrganizationByIdRes() {}
 
-type GetProjectByIdBadRequest ApiError
+type GetProjectByIdBadRequest SelfcloudError
 
 func (*GetProjectByIdBadRequest) getProjectByIdRes() {}
 
-type GetProjectByIdForbidden ApiError
+type GetProjectByIdForbidden SelfcloudError
 
 func (*GetProjectByIdForbidden) getProjectByIdRes() {}
 
-type GetProjectByIdNotFound ApiError
+type GetProjectByIdNotFound SelfcloudError
 
 func (*GetProjectByIdNotFound) getProjectByIdRes() {}
 
-type GetUserByIdForbidden ApiError
+type GetProjectUsersBadRequest SelfcloudError
+
+func (*GetProjectUsersBadRequest) getProjectUsersRes() {}
+
+type GetProjectUsersForbidden SelfcloudError
+
+func (*GetProjectUsersForbidden) getProjectUsersRes() {}
+
+type GetProjectUsersNotFound SelfcloudError
+
+func (*GetProjectUsersNotFound) getProjectUsersRes() {}
+
+type GetProjectUsersOKApplicationJSON []ProjectUser
+
+func (*GetProjectUsersOKApplicationJSON) getProjectUsersRes() {}
+
+type GetProjectUsersUnauthorized SelfcloudError
+
+func (*GetProjectUsersUnauthorized) getProjectUsersRes() {}
+
+type GetUserByIdForbidden SelfcloudError
 
 func (*GetUserByIdForbidden) getUserByIdRes() {}
 
-type GetUserByIdNotFound ApiError
+type GetUserByIdNotFound SelfcloudError
 
 func (*GetUserByIdNotFound) getUserByIdRes() {}
 
-type GetUserOrganizationForbidden ApiError
+type GetUserOrganizationForbidden SelfcloudError
 
 func (*GetUserOrganizationForbidden) getUserOrganizationRes() {}
 
-type GetUserOrganizationNotFound ApiError
+type GetUserOrganizationNotFound SelfcloudError
 
 func (*GetUserOrganizationNotFound) getUserOrganizationRes() {}
 
@@ -494,7 +528,8 @@ func (s *GraphEvent) SetDeletedNodes(val []string) {
 	s.DeletedNodes = val
 }
 
-func (*GraphEvent) createGraphNodeRes() {}
+func (*GraphEvent) createGraphNodeRes()         {}
+func (*GraphEvent) updateGraphNodePositionRes() {}
 
 // Ref: #/components/schemas/Graph_Node
 type GraphNode struct {
@@ -756,6 +791,150 @@ func (s *Project) SetOrganizationId(val string) {
 func (*Project) createProjectRes()  {}
 func (*Project) getProjectByIdRes() {}
 
+// Ref: #/components/schemas/Project_User
+type ProjectUser struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// GetID returns the value of ID.
+func (s *ProjectUser) GetID() string {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *ProjectUser) GetName() string {
+	return s.Name
+}
+
+// SetID sets the value of ID.
+func (s *ProjectUser) SetID(val string) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *ProjectUser) SetName(val string) {
+	s.Name = val
+}
+
+type RemoveUserFromProjectForbidden SelfcloudError
+
+func (*RemoveUserFromProjectForbidden) removeUserFromProjectRes() {}
+
+type RemoveUserFromProjectNotFound SelfcloudError
+
+func (*RemoveUserFromProjectNotFound) removeUserFromProjectRes() {}
+
+type RemoveUserFromProjectOKApplicationJSON []ProjectUser
+
+func (*RemoveUserFromProjectOKApplicationJSON) removeUserFromProjectRes() {}
+
+type RemoveUserFromProjectUnauthorized SelfcloudError
+
+func (*RemoveUserFromProjectUnauthorized) removeUserFromProjectRes() {}
+
+// Ref: #/components/schemas/SelfcloudError
+type SelfcloudError struct {
+	Code    int                         `json:"code"`
+	Error   string                      `json:"error"`
+	Reasons []SelfcloudErrorReasonsItem `json:"reasons"`
+}
+
+// GetCode returns the value of Code.
+func (s *SelfcloudError) GetCode() int {
+	return s.Code
+}
+
+// GetError returns the value of Error.
+func (s *SelfcloudError) GetError() string {
+	return s.Error
+}
+
+// GetReasons returns the value of Reasons.
+func (s *SelfcloudError) GetReasons() []SelfcloudErrorReasonsItem {
+	return s.Reasons
+}
+
+// SetCode sets the value of Code.
+func (s *SelfcloudError) SetCode(val int) {
+	s.Code = val
+}
+
+// SetError sets the value of Error.
+func (s *SelfcloudError) SetError(val string) {
+	s.Error = val
+}
+
+// SetReasons sets the value of Reasons.
+func (s *SelfcloudError) SetReasons(val []SelfcloudErrorReasonsItem) {
+	s.Reasons = val
+}
+
+func (*SelfcloudError) createCloudFunctionRes() {}
+func (*SelfcloudError) listCloudFunctionsRes()  {}
+func (*SelfcloudError) listOrganizationsRes()   {}
+func (*SelfcloudError) listProjectsRes()        {}
+func (*SelfcloudError) listUsersRes()           {}
+
+type SelfcloudErrorReasonsItem struct {
+	Type  SelfcloudErrorReasonsItemType `json:"type"`
+	Field OptString                     `json:"field"`
+}
+
+// GetType returns the value of Type.
+func (s *SelfcloudErrorReasonsItem) GetType() SelfcloudErrorReasonsItemType {
+	return s.Type
+}
+
+// GetField returns the value of Field.
+func (s *SelfcloudErrorReasonsItem) GetField() OptString {
+	return s.Field
+}
+
+// SetType sets the value of Type.
+func (s *SelfcloudErrorReasonsItem) SetType(val SelfcloudErrorReasonsItemType) {
+	s.Type = val
+}
+
+// SetField sets the value of Field.
+func (s *SelfcloudErrorReasonsItem) SetField(val OptString) {
+	s.Field = val
+}
+
+type SelfcloudErrorReasonsItemType string
+
+const (
+	SelfcloudErrorReasonsItemTypeDuplicate SelfcloudErrorReasonsItemType = "duplicate"
+)
+
+// AllValues returns all SelfcloudErrorReasonsItemType values.
+func (SelfcloudErrorReasonsItemType) AllValues() []SelfcloudErrorReasonsItemType {
+	return []SelfcloudErrorReasonsItemType{
+		SelfcloudErrorReasonsItemTypeDuplicate,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SelfcloudErrorReasonsItemType) MarshalText() ([]byte, error) {
+	switch s {
+	case SelfcloudErrorReasonsItemTypeDuplicate:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SelfcloudErrorReasonsItemType) UnmarshalText(data []byte) error {
+	switch SelfcloudErrorReasonsItemType(data) {
+	case SelfcloudErrorReasonsItemTypeDuplicate:
+		*s = SelfcloudErrorReasonsItemTypeDuplicate
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/Set_UserOrganization
 type SetUserOrganization struct {
 	Organization string `json:"organization"`
@@ -771,13 +950,46 @@ func (s *SetUserOrganization) SetOrganization(val string) {
 	s.Organization = val
 }
 
-type SetUserOrganizationForbidden ApiError
+type SetUserOrganizationForbidden SelfcloudError
 
 func (*SetUserOrganizationForbidden) setUserOrganizationRes() {}
 
-type SetUserOrganizationNotFound ApiError
+type SetUserOrganizationNotFound SelfcloudError
 
 func (*SetUserOrganizationNotFound) setUserOrganizationRes() {}
+
+type UpdateGraphNodePositionBadRequest SelfcloudError
+
+func (*UpdateGraphNodePositionBadRequest) updateGraphNodePositionRes() {}
+
+type UpdateGraphNodePositionNotFound SelfcloudError
+
+func (*UpdateGraphNodePositionNotFound) updateGraphNodePositionRes() {}
+
+type UpdateGraphNodePositionReq struct {
+	PositionX float64 `json:"positionX"`
+	PositionY float64 `json:"positionY"`
+}
+
+// GetPositionX returns the value of PositionX.
+func (s *UpdateGraphNodePositionReq) GetPositionX() float64 {
+	return s.PositionX
+}
+
+// GetPositionY returns the value of PositionY.
+func (s *UpdateGraphNodePositionReq) GetPositionY() float64 {
+	return s.PositionY
+}
+
+// SetPositionX sets the value of PositionX.
+func (s *UpdateGraphNodePositionReq) SetPositionX(val float64) {
+	s.PositionX = val
+}
+
+// SetPositionY sets the value of PositionY.
+func (s *UpdateGraphNodePositionReq) SetPositionY(val float64) {
+	s.PositionY = val
+}
 
 // Ref: #/components/schemas/User
 type User struct {

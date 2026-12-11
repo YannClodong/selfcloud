@@ -28,11 +28,11 @@ get:
       content:
         application/json:
           schema:
-            $ref: "../../components/schemas/ApiError.yml"
+            $ref: "../../components/schemas/SelfcloudError.yml"
     '400':
       description: Project ID is invalid
       content:
         application/json:
           schema:
-            $ref: "../../components/schemas/ApiError.yml"
+            $ref: "../../components/schemas/SelfcloudError.yml"
       

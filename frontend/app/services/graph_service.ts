@@ -1,6 +1,7 @@
-import type { Graph, Graph_Event, Graph_Node, Graph_Edge, Create_GraphNode } from "./api.client";
+import type { Graph, Graph_Event, Graph_Node, Graph_Edge, Create_GraphNode } from "./api.generated";
 import { client } from "./api";
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
+import { createSignal } from "@react-rxjs/utils";
 
 export class TaskScheduler {
     _current?: Promise<void>;
@@ -22,6 +23,10 @@ export class TaskScheduler {
     }
 }
 
+export type GraphState = {
+    nodes: { [id: string]: Graph_Node }
+    edges: { [id: string]: Graph_Edge }
+}
 export class ProjectGraphService {
     private _projectId: string;
     public get projectId(): string {
@@ -31,14 +36,15 @@ export class ProjectGraphService {
     private _updatedAt?: number;
     private _lastFullGraphLoad?: number;
     private _lastCronEventLoaded?: number;
-    private _nodes: { [id: string]: Graph_Node } = {};
-    private _edges: { [id: string]: Graph_Edge } = {};
+
+    private _state: GraphState = { nodes: {}, edges: {} };
+    private _setState: (state: GraphState) => void;
 
     private _taskScheduler = new TaskScheduler();
 
-    private _observable = new BehaviorSubject<{ nodes: { [id: string]: Graph_Node }, edges: { [id: string]: Graph_Edge } }>({ nodes: {}, edges: {} });
+    private _observable: Observable<GraphState>;
     public get observable() {
-        return this._observable.asObservable();
+        return this._observable;
     }
     private get loading(): boolean {
         return !!this._taskScheduler._current;
@@ -46,6 +52,9 @@ export class ProjectGraphService {
     
     constructor(projectId: string) {
         this._projectId = projectId;
+        const [stateChanged, setState] = createSignal<GraphState>();
+        this._observable = stateChanged;
+        this._setState = setState;
     }
 
     public async loadGraph() {
@@ -57,14 +66,14 @@ export class ProjectGraphService {
             });
             let changed = this._updatedAt !== graph.updated_at;
 
-            this._nodes = Object.assign({}, this._nodes, Object.fromEntries(graph.nodes.map(node => [node.id, node])));
-            this._edges = Object.assign({}, this._edges, Object.fromEntries(graph.edges.map(edge => [edge.id, edge])));
+            this._state.nodes = Object.assign({}, this._state.nodes, Object.fromEntries(graph.nodes.map(node => [node.id, node])));
+            this._state.edges = Object.assign({}, this._state.edges, Object.fromEntries(graph.edges.map(edge => [edge.id, edge])));
             this._lastFullGraphLoad = graph.timestamp;
             this._lastCronEventLoaded = graph.timestamp;
             this._updatedAt = graph.updated_at;
 
             if (changed) {
-                this._observable.next({ nodes: this._nodes, edges: this._edges });
+                this._setState(this._state);
             }
         });
     }
@@ -84,21 +93,21 @@ export class ProjectGraphService {
                 this._handleEvent(event, { trigger_observable: false });
                 this._lastCronEventLoaded = event.timestamp;
             }
-            this._observable.next({ nodes: this._nodes, edges: this._edges });
+            this._setState(this._state);
         });
     }
 
     private _handleEvent(event: Graph_Event, { trigger_observable = true }: { trigger_observable?: boolean } = {}) {
         for (const nodeId of event.deleted_nodes || []) {
-            delete this._nodes[nodeId];
+            delete this._state.nodes[nodeId];
         }
         for (const edgeId of event.deleted_edges || []) {
-            delete this._edges[edgeId];
+            delete this._state.edges[edgeId];
         }
-        this._edges = Object.assign({}, this._edges, Object.fromEntries((event.edges || []).map(edge => [edge.id, edge])));
-        this._nodes = Object.assign({}, this._nodes, Object.fromEntries((event.nodes || []).map(node => [node.id, node])));
+        this._state.edges = Object.assign({}, this._state.edges, Object.fromEntries((event.edges || []).map(edge => [edge.id, edge])));
+        this._state.nodes = Object.assign({}, this._state.nodes, Object.fromEntries((event.nodes || []).map(node => [node.id, node])));
         if (trigger_observable) {
-            this._observable.next({ nodes: this._nodes, edges: this._edges });
+            this._setState(this._state);
         }
     }
 
@@ -116,7 +125,8 @@ export class ProjectGraphService {
     public async createNode(postionX: number, positionY: number) {
         const payload: Create_GraphNode = {
             positionX: postionX,
-            positionY: positionY
+            positionY: positionY,
+            type: "",
         }
         const event = await client.createGraphNode({
             path: {

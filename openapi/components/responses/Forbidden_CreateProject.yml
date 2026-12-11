@@ -1,5 +1,0 @@
-description: User is not habilitated to create a project
-content:
-  application/json:
-    schema:
-      $ref: '../schemas/ApiError.yml'

@@ -14,12 +14,18 @@ paths:
     $ref: "./paths/api@projects.yml"
   /api/projects/{projectId}:
     $ref: "./paths/api@projects@{projectId}.yml"
+  /api/projects/{projectId}/users:
+    $ref: "./paths/api@projects@{projectId}/users.yml"
+  /api/projects/{projectId}/users/{userId}:
+    $ref: "./paths/api@projects@{projectId}/users@{userId}.yml"
   /api/projects/{projectId}/cloudfunctions: 
     $ref: "./paths/api@projects@{projectId}/cloudfunctions.yml"
   /api/projects/{projectId}/graph:
     $ref: "./paths/api@projects@{projectId}/graph.yml"
   /api/projects/{projectId}/graph/nodes:
     $ref: "./paths/api@projects@{projectId}/graph@nodes.yml"
+  /api/projects/{projectId}/graph/nodes/{nodeId}:
+    $ref: "./paths/api@projects@{projectId}/graph@nodes@{nodeId}.yml"
   /api/projects/{projectId}/graph/events:
     $ref: "./paths/api@projects@{projectId}/graph@events.yml"
   /api/users:
@@ -33,8 +39,8 @@ components:
   schemas:
     Session:
       $ref: "./components/schemas/Session.yml"
-    # ApiError:
-    #   $ref: "./components/schemas/ApiError.yml"
+    SelfcloudError:
+      $ref: "./components/schemas/SelfcloudError.yml"
     Create_CloudFunction:
       $ref: "./components/schemas/Create_CloudFunction.yml"
     Create_Project:
@@ -55,3 +61,7 @@ components:
       $ref: "./components/schemas/User.yml"
     Graph_Event:
       $ref: "./components/schemas/Graph_Event.yml"
+    Project:
+      $ref: "./components/schemas/Project.yml"
+    Project_User:
+      $ref: "./components/schemas/Project_User.yml"

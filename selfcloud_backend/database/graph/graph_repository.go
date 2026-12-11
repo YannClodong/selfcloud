@@ -14,6 +14,7 @@ import (
 type IGraphRepository interface {
 	GetGraph(ctx context.Context, projectId uuid.UUID) (*Graph, error)
 	CreateNode(ctx context.Context, node *GraphNodeEntity) (event *GraphEventEntity, resultErr error)
+	UpdateNodePosition(ctx context.Context, projectID, nodeID uuid.UUID, positionX, positionY float64) (*GraphEventEntity, error)
 	GetEvents(ctx context.Context, projectId uuid.UUID, since time.Time) ([]GraphEventEntity, error)
 }
 
@@ -122,6 +123,34 @@ func (r *GraphRepository) CreateNode(ctx context.Context, node *GraphNodeEntity)
 	}
 	return event, nil
 
+}
+
+func (r *GraphRepository) UpdateNodePosition(ctx context.Context, projectID, nodeID uuid.UUID, positionX, positionY float64) (*GraphEventEntity, error) {
+	var event GraphEventEntity
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		result := tx.Model(&GraphNodeEntity{}).Where("id = ? AND project_id = ?", nodeID, projectID).
+			Updates(map[string]interface{}{"position_x": positionX, "position_y": positionY})
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected == 0 {
+			return gorm.ErrRecordNotFound
+		}
+		var node GraphNodeEntity
+		if err := tx.Where("id = ? AND project_id = ?", nodeID, projectID).First(&node).Error; err != nil {
+			return err
+		}
+		event = GraphEventEntity{ProjectID: projectID, NodesID: UUIDArray{nodeID}}
+		if err := tx.Create(&event).Error; err != nil {
+			return err
+		}
+		event.Nodes = []GraphNodeEntity{node}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &event, nil
 }
 
 func (r *GraphRepository) AddEvent(ctx context.Context, event *GraphEventEntity) error {

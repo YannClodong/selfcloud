@@ -13,6 +13,15 @@ export type Session = {
     scopes: string[];
 };
 
+export type SelfcloudError = {
+    code: number;
+    error: string;
+    reasons?: {
+        type: "duplicate";
+        field?: string;
+    }[];
+};
+
 export type Create_CloudFunction = {
     name: string;
     description?: string;
@@ -68,16 +77,16 @@ export type Graph_Event = {
     deleted_nodes?: string[];
 };
 
-export type ApiError_2 = {
-    code: number;
-    error: string;
-};
-
 export type Project = {
     id: string;
     name: string;
     description?: string;
     organizationId: string;
+};
+
+export type Project_User = {
+    id: string;
+    name: string;
 };
 
 export type Graph_Node = {
@@ -145,6 +154,7 @@ export type ListProjectsResult = Project[];
 
 export type ListProjectsQuery = {
     all?: boolean;
+    q?: string;
 };
 
 export type ListProjectsVariables = {
@@ -183,6 +193,51 @@ export type DeleteProjectPath = {
 
 export type DeleteProjectVariables = {
     path: DeleteProjectPath;
+};
+
+export type GetProjectUsersResult = Project_User[];
+
+export type GetProjectUsersPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type GetProjectUsersVariables = {
+    path: GetProjectUsersPath;
+};
+
+export type AddUserToProjectResult = Project_User[];
+
+export type AddUserToProjectPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type AddUserToProjectBody = {
+    id: string;
+};
+
+export type AddUserToProjectVariables = {
+    path: AddUserToProjectPath;
+    body: AddUserToProjectBody;
+};
+
+export type RemoveUserFromProjectResult = Project_User[];
+
+export type RemoveUserFromProjectPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+    userId: string;
+};
+
+export type RemoveUserFromProjectVariables = {
+    path: RemoveUserFromProjectPath;
 };
 
 export type ListCloudFunctionsResult = CloudFunction[];
@@ -241,6 +296,29 @@ export type CreateGraphNodeBody = Create_GraphNode;
 export type CreateGraphNodeVariables = {
     path: CreateGraphNodePath;
     body: CreateGraphNodeBody;
+};
+
+export type UpdateGraphNodePositionResult = Graph_Event;
+
+export type UpdateGraphNodePositionPath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+    /**
+     * @format uuid
+     */
+    nodeId: string;
+};
+
+export type UpdateGraphNodePositionBody = {
+    positionX: number;
+    positionY: number;
+};
+
+export type UpdateGraphNodePositionVariables = {
+    path: UpdateGraphNodePositionPath;
+    body: UpdateGraphNodePositionBody;
 };
 
 export type GetGraphEventsResult = Graph_Event[];
@@ -355,6 +433,25 @@ export type Ops = {
         };
         result: DeleteProjectResult;
     };
+    getProjectUsers: {
+        args: {
+            path: GetProjectUsersPath;
+        };
+        result: GetProjectUsersResult;
+    };
+    addUserToProject: {
+        args: {
+            path: AddUserToProjectPath;
+            body: AddUserToProjectBody;
+        };
+        result: AddUserToProjectResult;
+    };
+    removeUserFromProject: {
+        args: {
+            path: RemoveUserFromProjectPath;
+        };
+        result: RemoveUserFromProjectResult;
+    };
     listCloudFunctions: {
         args: {
             path: ListCloudFunctionsPath;
@@ -380,6 +477,13 @@ export type Ops = {
             body: CreateGraphNodeBody;
         };
         result: CreateGraphNodeResult;
+    };
+    updateGraphNodePosition: {
+        args: {
+            path: UpdateGraphNodePositionPath;
+            body: UpdateGraphNodePositionBody;
+        };
+        result: UpdateGraphNodePositionResult;
     };
     getGraphEvents: {
         args: {
@@ -424,14 +528,18 @@ export const OPERATIONS = {
     listOrganizations: { id: "listOrganizations", method: "GET", path: "/api/organizations", params: [{ name: "q", in: "query" }] },
     createOrganization: { id: "createOrganization", method: "POST", path: "/api/organizations", body: { contentType: "application/json" } },
     getOrganizationById: { id: "getOrganizationById", method: "GET", path: "/api/organizations/{orgId}", params: [{ name: "orgId", in: "path" }] },
-    listProjects: { id: "listProjects", method: "GET", path: "/api/projects", params: [{ name: "all", in: "query" }] },
+    listProjects: { id: "listProjects", method: "GET", path: "/api/projects", params: [{ name: "all", in: "query" }, { name: "q", in: "query" }] },
     createProject: { id: "createProject", method: "POST", path: "/api/projects", body: { contentType: "application/json" } },
     getProjectById: { id: "getProjectById", method: "GET", path: "/api/projects/{projectId}", params: [{ name: "projectId", in: "path" }] },
     deleteProject: { id: "deleteProject", method: "DELETE", path: "/api/projects/{projectId}", params: [{ name: "projectId", in: "path" }], responseKind: "void" },
+    getProjectUsers: { id: "getProjectUsers", method: "GET", path: "/api/projects/{projectId}/users", params: [{ name: "projectId", in: "path" }] },
+    addUserToProject: { id: "addUserToProject", method: "POST", path: "/api/projects/{projectId}/users", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
+    removeUserFromProject: { id: "removeUserFromProject", method: "DELETE", path: "/api/projects/{projectId}/users/{userId}", params: [{ name: "projectId", in: "path" }, { name: "userId", in: "path" }] },
     listCloudFunctions: { id: "listCloudFunctions", method: "GET", path: "/api/projects/{projectId}/cloudfunctions", params: [{ name: "projectId", in: "path" }] },
     createCloudFunction: { id: "createCloudFunction", method: "POST", path: "/api/projects/{projectId}/cloudfunctions", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
     getGraph: { id: "getGraph", method: "GET", path: "/api/projects/{projectId}/graph", params: [{ name: "projectId", in: "path" }] },
     createGraphNode: { id: "createGraphNode", method: "POST", path: "/api/projects/{projectId}/graph/nodes", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
+    updateGraphNodePosition: { id: "updateGraphNodePosition", method: "PUT", path: "/api/projects/{projectId}/graph/nodes/{nodeId}", params: [{ name: "projectId", in: "path" }, { name: "nodeId", in: "path" }], body: { contentType: "application/json" } },
     getGraphEvents: { id: "getGraphEvents", method: "GET", path: "/api/projects/{projectId}/graph/events", params: [{ name: "projectId", in: "path" }, { name: "since", in: "query" }] },
     listUsers: { id: "listUsers", method: "GET", path: "/api/users", params: [{ name: "has_org", in: "query" }, { name: "q", in: "query" }] },
     getUserById: { id: "getUserById", method: "GET", path: "/api/users/{userId}", params: [{ name: "userId", in: "path" }] },
@@ -2011,4 +2119,4 @@ export function createClient<
 export const client = createClient<Ops, OperationId, OperationPath, string>(OPERATIONS, { serverUrl: "http://localhost:3000", clientHeader: "redocly-client-generator" });
 
 export const { configure, use } = client;
-export const { listOrganizations, createOrganization, getOrganizationById, listProjects, createProject, getProjectById, deleteProject, listCloudFunctions, createCloudFunction, getGraph, createGraphNode, getGraphEvents, listUsers, getUserById, getUserOrganization, setUserOrganization } = client;
+export const { listOrganizations, createOrganization, getOrganizationById, listProjects, createProject, getProjectById, deleteProject, getProjectUsers, addUserToProject, removeUserFromProject, listCloudFunctions, createCloudFunction, getGraph, createGraphNode, updateGraphNodePosition, getGraphEvents, listUsers, getUserById, getUserOrganization, setUserOrganization } = client;

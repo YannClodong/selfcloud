@@ -27,7 +27,7 @@ export default function Admin() {
         <RequireScopes scopes={["selfcloud:admin"]} optionals={["selfcloud:organizations", "selfcloud:users", "selfcloud:projects"]}>
             <Scaffold noContainer={true}>
                 <Container solid={false}>
-                    <Tabs elements={adminTabs}>
+                    <Tabs elements={adminTabs} actual="overview">
                         <h1>Admin Overview</h1>
                     </Tabs>
                 </Container>

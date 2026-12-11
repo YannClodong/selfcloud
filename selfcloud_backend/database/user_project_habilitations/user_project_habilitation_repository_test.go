@@ -39,7 +39,7 @@ func TestUserProjectHabilitationRepository(t *testing.T) {
 			t.Fatalf("expected 2 user project associations, got %+v", user.Projects)
 		}
 		for _, association := range user.Projects {
-			if association.Project.ID.String() != association.ProjectID {
+			if association.Project.ID != association.ProjectID {
 				t.Errorf("project association not loaded: %+v", association)
 			}
 		}

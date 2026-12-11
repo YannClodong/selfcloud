@@ -18,13 +18,13 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '404':
       description: User not found
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     
   deprecated: false
 
@@ -54,10 +54,10 @@ put:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '404':
       description: User not found
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'

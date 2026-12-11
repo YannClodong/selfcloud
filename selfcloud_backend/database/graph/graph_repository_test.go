@@ -2,12 +2,14 @@ package database_graph_test
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	database_graph "github.com/YannClodong/selfcloud/selfcloud_backend/database/graph"
 	"github.com/YannClodong/selfcloud/selfcloud_backend/database/internal/testutils"
 	database_resources "github.com/YannClodong/selfcloud/selfcloud_backend/database/resources/resources"
 	"github.com/google/uuid"
+	"gorm.io/gorm"
 )
 
 func TestGraphRepository(t *testing.T) {
@@ -56,6 +58,24 @@ func TestGraphRepository(t *testing.T) {
 	edge := graph.Edges[0]
 	if edge.ID != edges[0].ID || edge.Source == nil || edge.Source.ID != nodes[0].ID || edge.Target == nil || edge.Target.ID != nodes[1].ID {
 		t.Fatalf("unexpected edge associations: %+v", edge)
+	}
+	event, err := repo.UpdateNodePosition(t.Context(), project.ID, nodes[1].ID, 0, -42)
+	if err != nil || len(event.Nodes) != 1 || event.Nodes[0].PositionX != 0 || event.Nodes[0].PositionY != -42 {
+		t.Fatalf("update node position: event=%+v, error=%v", event, err)
+	}
+	var updated database_graph.GraphNodeEntity
+	if err := db.First(&updated, "id = ?", nodes[1].ID).Error; err != nil || updated.PositionX != 0 || updated.PositionY != -42 {
+		t.Fatalf("position not persisted: node=%+v, error=%v", updated, err)
+	}
+	var storedEvent database_graph.GraphEventEntity
+	if err := db.First(&storedEvent, "id = ?", event.ID).Error; err != nil || len(storedEvent.NodesID) != 1 || storedEvent.NodesID[0] != nodes[1].ID {
+		t.Fatalf("position event not persisted: event=%+v, error=%v", storedEvent, err)
+	}
+	if _, err := repo.UpdateNodePosition(t.Context(), otherProject.ID, nodes[1].ID, 9, 9); !errors.Is(err, gorm.ErrRecordNotFound) {
+		t.Fatalf("expected cross-project update to fail, got %v", err)
+	}
+	if err := db.First(&updated, "id = ?", nodes[1].ID).Error; err != nil || updated.PositionX != 0 || updated.PositionY != -42 {
+		t.Fatalf("cross-project update changed node: node=%+v, error=%v", updated, err)
 	}
 	empty, err := repo.GetGraph(t.Context(), emptyProject.ID)
 	if err != nil || len(empty.Nodes) != 0 || len(empty.Edges) != 0 {

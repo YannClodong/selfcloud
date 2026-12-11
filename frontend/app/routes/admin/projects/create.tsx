@@ -1,6 +1,6 @@
 import Scaffold from "~/components/scaffold";
 import { useState } from "react";
-import { client, type Organization } from "~/services/api";
+import { ApiError, asApiError, client, type Organization } from "~/services/api";
 import { useNavigate } from "react-router";
 import { RequireScopes } from "~/state/auth.context";
 import { OrganizationFieldComponent } from "~/components/fields/organization_field";
@@ -44,7 +44,20 @@ export default function CreateProject() {
                 description: projectDescription,
                 organizationId: organization.id,
             },
-        }).then(() => navigate("/admin/projects")).catch(console.error);
+        }).then(() => navigate("/admin/projects")).catch(err => {
+            const apiError = asApiError(err);
+            const nameError = [];
+            if (apiError) {
+                for (const reason of apiError.reasons ?? []) {
+                    if (reason.type === "duplicate" && reason.field === "name") {
+                        nameError.push("Project name already exists");
+                    }
+                }
+            }
+            if (nameError.length > 0) {
+                setProjectNameError(nameError.join("\n"));
+            }
+        });
     }
 
     return (

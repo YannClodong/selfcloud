@@ -24,4 +24,4 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'

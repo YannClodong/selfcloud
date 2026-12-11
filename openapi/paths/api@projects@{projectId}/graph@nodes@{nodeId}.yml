@@ -1,0 +1,49 @@
+put:
+  operationId: updateGraphNodePosition
+  summary: Update a graph node position
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: nodeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            positionX:
+              type: number
+            positionY:
+              type: number
+          required:
+            - positionX
+            - positionY
+  responses:
+    '200':
+      description: Node position updated
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/Graph_Event.yml"
+    '400':
+      description: Invalid project ID, node ID or payload
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"
+    '404':
+      description: Project or node not found
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"

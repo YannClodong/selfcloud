@@ -9,6 +9,54 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
+func (s *AddUserToProjectBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *AddUserToProjectConflict) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *AddUserToProjectForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *AddUserToProjectNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s AddUserToProjectOKApplicationJSON) Validate() error {
+	alias := ([]ProjectUser)(s)
+	if alias == nil {
+		return errors.New("nil is invalid value")
+	}
+	return nil
+}
+
+func (s *AddUserToProjectUnauthorized) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (s *CreateGraphNode) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -43,6 +91,118 @@ func (s *CreateGraphNode) Validate() error {
 	return nil
 }
 
+func (s *CreateGraphNodeBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateGraphNodeNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateOrganizationBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateOrganizationForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateProjectBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateProjectConflict) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateProjectForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateProjectNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteProjectBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteProjectForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteProjectNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetGraphBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetGraphEventsBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetGraphEventsNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (s GetGraphEventsOKApplicationJSON) Validate() error {
 	alias := ([]GraphEvent)(s)
 	if alias == nil {
@@ -64,6 +224,134 @@ func (s GetGraphEventsOKApplicationJSON) Validate() error {
 	}
 	if len(failures) > 0 {
 		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *GetGraphNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetOrganizationByIdBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetOrganizationByIdForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetOrganizationByIdNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectByIdBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectByIdForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectByIdNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectUsersBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectUsersForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetProjectUsersNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s GetProjectUsersOKApplicationJSON) Validate() error {
+	alias := ([]ProjectUser)(s)
+	if alias == nil {
+		return errors.New("nil is invalid value")
+	}
+	return nil
+}
+
+func (s *GetProjectUsersUnauthorized) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetUserByIdForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetUserByIdNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetUserOrganizationForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *GetUserOrganizationNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
 	}
 	return nil
 }
@@ -218,6 +506,173 @@ func (s ListUsersOKApplicationJSON) Validate() error {
 	alias := ([]User)(s)
 	if alias == nil {
 		return errors.New("nil is invalid value")
+	}
+	return nil
+}
+
+func (s *RemoveUserFromProjectForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *RemoveUserFromProjectNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s RemoveUserFromProjectOKApplicationJSON) Validate() error {
+	alias := ([]ProjectUser)(s)
+	if alias == nil {
+		return errors.New("nil is invalid value")
+	}
+	return nil
+}
+
+func (s *RemoveUserFromProjectUnauthorized) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SelfcloudError) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		var failures []validate.FieldError
+		for i, elem := range s.Reasons {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "reasons",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *SelfcloudErrorReasonsItem) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Type.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "type",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s SelfcloudErrorReasonsItemType) Validate() error {
+	switch s {
+	case "duplicate":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *SetUserOrganizationForbidden) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SetUserOrganizationNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *UpdateGraphNodePositionBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *UpdateGraphNodePositionNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *UpdateGraphNodePositionReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := (validate.Float{}).Validate(float64(s.PositionX)); err != nil {
+			return errors.Wrap(err, "float")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "positionX",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := (validate.Float{}).Validate(float64(s.PositionY)); err != nil {
+			return errors.Wrap(err, "float")
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "positionY",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 	return nil
 }

@@ -15,6 +15,7 @@ export default function AdminUsers() {
                 <Container solid={false}>
                     <Tabs
                         elements={adminTabs}
+                        actual="users"
                     >
                     Users Tab
                     <Button text="Set user organization" onClick={() => {

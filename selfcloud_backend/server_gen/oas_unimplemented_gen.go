@@ -13,6 +13,13 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
+// AddUserToProject implements addUserToProject operation.
+//
+// POST /api/projects/{projectId}/users
+func (UnimplementedHandler) AddUserToProject(ctx context.Context, req *AddUserToProjectReq, params AddUserToProjectParams) (r AddUserToProjectRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CreateCloudFunction implements createCloudFunction operation.
 //
 // POST /api/projects/{projectId}/cloudfunctions
@@ -80,6 +87,13 @@ func (UnimplementedHandler) GetProjectById(ctx context.Context, params GetProjec
 	return r, ht.ErrNotImplemented
 }
 
+// GetProjectUsers implements getProjectUsers operation.
+//
+// GET /api/projects/{projectId}/users
+func (UnimplementedHandler) GetProjectUsers(ctx context.Context, params GetProjectUsersParams) (r GetProjectUsersRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetUserById implements getUserById operation.
 //
 // GET /api/users/{userId}
@@ -122,9 +136,25 @@ func (UnimplementedHandler) ListUsers(ctx context.Context, params ListUsersParam
 	return r, ht.ErrNotImplemented
 }
 
+// RemoveUserFromProject implements removeUserFromProject operation.
+//
+// DELETE /api/projects/{projectId}/users/{userId}
+func (UnimplementedHandler) RemoveUserFromProject(ctx context.Context, params RemoveUserFromProjectParams) (r RemoveUserFromProjectRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // SetUserOrganization implements setUserOrganization operation.
 //
 // PUT /api/users/{userId}/organization
 func (UnimplementedHandler) SetUserOrganization(ctx context.Context, req *SetUserOrganization, params SetUserOrganizationParams) (r SetUserOrganizationRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// UpdateGraphNodePosition implements updateGraphNodePosition operation.
+//
+// Update a graph node position.
+//
+// PUT /api/projects/{projectId}/graph/nodes/{nodeId}
+func (UnimplementedHandler) UpdateGraphNodePosition(ctx context.Context, req *UpdateGraphNodePositionReq, params UpdateGraphNodePositionParams) (r UpdateGraphNodePositionRes, _ error) {
 	return r, ht.ErrNotImplemented
 }

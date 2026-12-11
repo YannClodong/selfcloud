@@ -1,0 +1,101 @@
+get:
+  operationId: getProjectUsers
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/Project_User.yml'
+    '400':
+      description: Invalid project id
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '403':
+      description: Not habilitated to access this resource
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '404':
+      description: Project not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+post:
+  operationId: addUserToProject
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            id:
+              type: string
+          required:
+            - id
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/Project_User.yml'
+    '400':
+      description: Invalid project id
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '409':
+      description: Habilitation already exists
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '403':
+      description: Not habilitated to access this resource
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '404':
+      description: Project or user not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'

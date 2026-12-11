@@ -1,0 +1,41 @@
+delete:
+  operationId: removeUserFromProject
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/Project_User.yml'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '403':
+      description: Not habilitated to access this resource
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'
+    '404':
+      description: Project or user not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/SelfcloudError.yml'

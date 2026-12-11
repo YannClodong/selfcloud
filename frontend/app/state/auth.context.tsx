@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { ConfigContext } from "./config.context";
 import { useNavigate, type NavigateFunction } from "react-router";
-import type { Session } from "~/services/api.client";
+import type { Session } from "~/services/api.generated";
 
 
 type GrantRequests = {
@@ -188,7 +188,7 @@ export function RequireScopes({ scopes, optionals, children }: { scopes: string[
             navigate('/refused');
         }
         else if (!hasScopes(session.session, scopes.concat(optionals ?? []))) {
-            let requestsScopes = scopes.concat(optionals ?? []).concat(session!.session!.scopes).filter((v, i, a) => a.indexOf(v) === i);
+            let requestsScopes = scopes.concat(optionals ?? []).concat(session!.session?.scopes ?? []).filter((v, i, a) => a.indexOf(v) === i);
             auth?.login(window.location.href, requestsScopes);
         }
     }, [session, scopes]);

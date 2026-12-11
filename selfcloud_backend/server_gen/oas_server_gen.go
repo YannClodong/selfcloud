@@ -8,6 +8,10 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AddUserToProject implements addUserToProject operation.
+	//
+	// POST /api/projects/{projectId}/users
+	AddUserToProject(ctx context.Context, req *AddUserToProjectReq, params AddUserToProjectParams) (AddUserToProjectRes, error)
 	// CreateCloudFunction implements createCloudFunction operation.
 	//
 	// POST /api/projects/{projectId}/cloudfunctions
@@ -48,6 +52,10 @@ type Handler interface {
 	//
 	// GET /api/projects/{projectId}
 	GetProjectById(ctx context.Context, params GetProjectByIdParams) (GetProjectByIdRes, error)
+	// GetProjectUsers implements getProjectUsers operation.
+	//
+	// GET /api/projects/{projectId}/users
+	GetProjectUsers(ctx context.Context, params GetProjectUsersParams) (GetProjectUsersRes, error)
 	// GetUserById implements getUserById operation.
 	//
 	// GET /api/users/{userId}
@@ -72,10 +80,20 @@ type Handler interface {
 	//
 	// GET /api/users
 	ListUsers(ctx context.Context, params ListUsersParams) (ListUsersRes, error)
+	// RemoveUserFromProject implements removeUserFromProject operation.
+	//
+	// DELETE /api/projects/{projectId}/users/{userId}
+	RemoveUserFromProject(ctx context.Context, params RemoveUserFromProjectParams) (RemoveUserFromProjectRes, error)
 	// SetUserOrganization implements setUserOrganization operation.
 	//
 	// PUT /api/users/{userId}/organization
 	SetUserOrganization(ctx context.Context, req *SetUserOrganization, params SetUserOrganizationParams) (SetUserOrganizationRes, error)
+	// UpdateGraphNodePosition implements updateGraphNodePosition operation.
+	//
+	// Update a graph node position.
+	//
+	// PUT /api/projects/{projectId}/graph/nodes/{nodeId}
+	UpdateGraphNodePosition(ctx context.Context, req *UpdateGraphNodePositionReq, params UpdateGraphNodePositionParams) (UpdateGraphNodePositionRes, error)
 }
 
 // Server implements http server based on OpenAPI v3 specification and

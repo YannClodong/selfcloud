@@ -39,14 +39,14 @@ func NewHttpError(code int, message string) *HttpError {
 }
 
 var ServerErrorHandler server_gen.ErrorHandler = func(ctx context.Context, w http.ResponseWriter, r *http.Request, err error) {
-	var resultError *server_gen.ApiError
+	var resultError *server_gen.SelfcloudError
 	if httpError, isHttpError := err.(*HttpError); isHttpError {
-		resultError = &server_gen.ApiError{
+		resultError = &server_gen.SelfcloudError{
 			Code:  httpError.Code,
 			Error: httpError.Message,
 		}
 	} else {
-		resultError = &server_gen.ApiError{
+		resultError = &server_gen.SelfcloudError{
 			Code:  http.StatusInternalServerError,
 			Error: err.Error(),
 		}

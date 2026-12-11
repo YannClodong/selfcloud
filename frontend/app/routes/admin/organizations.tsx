@@ -18,7 +18,7 @@ export default function AdminOrganizations() {
         <RequireScopes scopes={["selfcloud:organizations"]}>
             <Scaffold noContainer={true}>
                 <Container solid={false}>
-                    <Tabs elements={adminTabs}>
+                    <Tabs elements={adminTabs} actual="organizations">
                         <h1>Admin Organizations</h1>
                         <ResourceList
                             resource={organizations.map(org => ({ id: org.id, name: org.name }))}

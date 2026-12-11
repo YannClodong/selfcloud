@@ -19,19 +19,19 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '403':
       description: Not habilitated to get project
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '400':
       description: Project ID invalid
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
 
 delete:
   operationId: deleteProject
@@ -50,17 +50,17 @@ delete:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '403':
       description: Not habilitated to delete project
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '400':
       description: Project ID invalid
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
   deprecated: false

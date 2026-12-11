@@ -8,6 +8,11 @@ get:
       schema:
         type: boolean
         default: false
+    - name: q
+      in: query
+      required: false
+      schema:
+        type: string
   responses:
     '200':
       description: Successful response
@@ -23,7 +28,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     
 
 post:
@@ -47,16 +52,22 @@ post:
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
     '400':
       description: Payload invalid
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
+    '409':
+      description: Project already exists with the same name
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/SelfcloudError.yml'
     '404':
       description: Organization not found
       content:
         application/json:
           schema:
-            $ref: '../components/schemas/ApiError.yml'
+            $ref: '../components/schemas/SelfcloudError.yml'
