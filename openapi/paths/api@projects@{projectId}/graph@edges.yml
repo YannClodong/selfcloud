@@ -1,0 +1,49 @@
+post:
+  operationId: createGraphEdge
+  summary: Connect two graph node handles
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            source:
+              type: string
+              format: uuid
+            sourceHandle:
+              type: string
+              enum: [out-1, out-2]
+            target:
+              type: string
+              format: uuid
+            targetHandle:
+              type: string
+              enum: [in-1, in-2]
+          required: [source, sourceHandle, target, targetHandle]
+  responses:
+    '201':
+      description: Edge created successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/Graph_Event.yml"
+    '400':
+      description: Invalid project ID or payload
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"
+    '404':
+      description: Project or node not found
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"

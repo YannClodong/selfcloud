@@ -9,6 +9,10 @@ type CreateCloudFunctionRes interface {
 	createCloudFunctionRes()
 }
 
+type CreateGraphEdgeRes interface {
+	createGraphEdgeRes()
+}
+
 type CreateGraphNodeRes interface {
 	createGraphNodeRes()
 }
@@ -19,6 +23,14 @@ type CreateOrganizationRes interface {
 
 type CreateProjectRes interface {
 	createProjectRes()
+}
+
+type DeleteGraphEdgeRes interface {
+	deleteGraphEdgeRes()
+}
+
+type DeleteGraphNodeRes interface {
+	deleteGraphNodeRes()
 }
 
 type DeleteProjectRes interface {

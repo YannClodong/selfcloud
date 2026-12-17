@@ -8,9 +8,12 @@ type OperationName = string
 const (
 	AddUserToProjectOperation        OperationName = "AddUserToProject"
 	CreateCloudFunctionOperation     OperationName = "CreateCloudFunction"
+	CreateGraphEdgeOperation         OperationName = "CreateGraphEdge"
 	CreateGraphNodeOperation         OperationName = "CreateGraphNode"
 	CreateOrganizationOperation      OperationName = "CreateOrganization"
 	CreateProjectOperation           OperationName = "CreateProject"
+	DeleteGraphEdgeOperation         OperationName = "DeleteGraphEdge"
+	DeleteGraphNodeOperation         OperationName = "DeleteGraphNode"
 	DeleteProjectOperation           OperationName = "DeleteProject"
 	GetGraphOperation                OperationName = "GetGraph"
 	GetGraphEventsOperation          OperationName = "GetGraphEvents"

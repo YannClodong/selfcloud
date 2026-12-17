@@ -101,6 +101,32 @@ func (h *ServerHandler) CreateGraphNode(ctx context.Context, req *server_gen.Cre
 
 }
 
+func (h *ServerHandler) CreateGraphEdge(ctx context.Context, req *server_gen.CreateGraphEdgeReq, params server_gen.CreateGraphEdgeParams) (server_gen.CreateGraphEdgeRes, error) {
+	session, err := h.Services.AuthenticationService.GetSessionData(ctx)
+	if err != nil {
+		return nil, err
+	}
+	hasHabilitation, err := h.Services.Repositories.UserProjectHabilitationRepository.HasHabilitation(ctx, session.Sub, params.ProjectId)
+	if err != nil {
+		return nil, err
+	}
+	if !hasHabilitation {
+		return &server_gen.CreateGraphEdgeNotFound{Code: 404, Error: "Project or node not found"}, nil
+	}
+	edge := database_graph.GraphEdgeEntity{
+		SourceID: req.Source, SourceHandle: string(req.SourceHandle),
+		TargetID: req.Target, TargetHandle: string(req.TargetHandle),
+	}
+	event, err := h.Services.Repositories.GraphRepository.CreateEdge(ctx, params.ProjectId, &edge)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &server_gen.CreateGraphEdgeNotFound{Code: 404, Error: "Project or node not found"}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return utils.Ptr(eventMapper(event)), nil
+}
+
 func (h *ServerHandler) UpdateGraphNodePosition(ctx context.Context, req *server_gen.UpdateGraphNodePositionReq, params server_gen.UpdateGraphNodePositionParams) (server_gen.UpdateGraphNodePositionRes, error) {
 	session, err := h.Services.AuthenticationService.GetSessionData(ctx)
 	if err != nil {
@@ -170,4 +196,48 @@ func (h *ServerHandler) GetGraphEvents(ctx context.Context, params server_gen.Ge
 	}
 
 	return &result, nil
+}
+
+func (h *ServerHandler) DeleteGraphNode(ctx context.Context, params server_gen.DeleteGraphNodeParams) (server_gen.DeleteGraphNodeRes, error) {
+	session, err := h.Services.AuthenticationService.GetSessionData(ctx)
+	if err != nil {
+		return nil, err
+	}
+	hasHabilitation, err := h.Services.Repositories.UserProjectHabilitationRepository.HasHabilitation(ctx, session.Sub, params.ProjectId)
+	if err != nil {
+		return nil, err
+	}
+	if !hasHabilitation {
+		return &server_gen.DeleteGraphNodeNotFound{Code: 404, Error: "Project or node not found"}, nil
+	}
+	event, err := h.Services.Repositories.GraphRepository.DeleteNode(ctx, params.ProjectId, params.NodeId)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &server_gen.DeleteGraphNodeNotFound{Code: 404, Error: "Project or node not found"}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return utils.Ptr(eventMapper(event)), nil
+}
+
+func (h *ServerHandler) DeleteGraphEdge(ctx context.Context, params server_gen.DeleteGraphEdgeParams) (server_gen.DeleteGraphEdgeRes, error) {
+	session, err := h.Services.AuthenticationService.GetSessionData(ctx)
+	if err != nil {
+		return nil, err
+	}
+	hasHabilitation, err := h.Services.Repositories.UserProjectHabilitationRepository.HasHabilitation(ctx, session.Sub, params.ProjectId)
+	if err != nil {
+		return nil, err
+	}
+	if !hasHabilitation {
+		return &server_gen.DeleteGraphEdgeNotFound{Code: 404, Error: "Project or edge not found"}, nil
+	}
+	event, err := h.Services.Repositories.GraphRepository.DeleteEdge(ctx, params.ProjectId, params.EdgeId)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return &server_gen.DeleteGraphEdgeNotFound{Code: 404, Error: "Project or edge not found"}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return utils.Ptr(eventMapper(event)), nil
 }

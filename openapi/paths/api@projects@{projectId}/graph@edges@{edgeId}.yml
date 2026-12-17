@@ -1,0 +1,34 @@
+delete:
+  operationId: deleteGraphEdge
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: edgeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Edge deleted successfully
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/Graph_Event.yml
+    '400':
+      description: Invalid edge ID or Project ID
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/SelfcloudError.yml
+    '404':
+      description: Edge not found
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/SelfcloudError.yml

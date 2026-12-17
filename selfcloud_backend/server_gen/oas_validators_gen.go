@@ -57,6 +57,78 @@ func (s *AddUserToProjectUnauthorized) Validate() error {
 	return nil
 }
 
+func (s *CreateGraphEdgeBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateGraphEdgeNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *CreateGraphEdgeReq) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.SourceHandle.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "sourceHandle",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.TargetHandle.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "targetHandle",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s CreateGraphEdgeReqSourceHandle) Validate() error {
+	switch s {
+	case "out-1":
+		return nil
+	case "out-2":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s CreateGraphEdgeReqTargetHandle) Validate() error {
+	switch s {
+	case "in-1":
+		return nil
+	case "in-2":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *CreateGraphNode) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -148,6 +220,38 @@ func (s *CreateProjectForbidden) Validate() error {
 }
 
 func (s *CreateProjectNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteGraphEdgeBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteGraphEdgeNotFound) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteGraphNodeBadRequest) Validate() error {
+	alias := (*SelfcloudError)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *DeleteGraphNodeNotFound) Validate() error {
 	alias := (*SelfcloudError)(s)
 	if err := alias.Validate(); err != nil {
 		return err

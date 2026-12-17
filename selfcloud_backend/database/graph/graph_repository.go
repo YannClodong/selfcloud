@@ -13,7 +13,10 @@ import (
 
 type IGraphRepository interface {
 	GetGraph(ctx context.Context, projectId uuid.UUID) (*Graph, error)
+	CreateEdge(ctx context.Context, projectID uuid.UUID, edge *GraphEdgeEntity) (*GraphEventEntity, error)
 	CreateNode(ctx context.Context, node *GraphNodeEntity) (event *GraphEventEntity, resultErr error)
+	DeleteNode(ctx context.Context, projectID, nodeID uuid.UUID) (*GraphEventEntity, error)
+	DeleteEdge(ctx context.Context, projectID, edgeID uuid.UUID) (*GraphEventEntity, error)
 	UpdateNodePosition(ctx context.Context, projectID, nodeID uuid.UUID, positionX, positionY float64) (*GraphEventEntity, error)
 	GetEvents(ctx context.Context, projectId uuid.UUID, since time.Time) ([]GraphEventEntity, error)
 }
@@ -125,6 +128,32 @@ func (r *GraphRepository) CreateNode(ctx context.Context, node *GraphNodeEntity)
 
 }
 
+func (r *GraphRepository) CreateEdge(ctx context.Context, projectID uuid.UUID, edge *GraphEdgeEntity) (*GraphEventEntity, error) {
+	var event GraphEventEntity
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var count int64
+		if err := tx.Model(&GraphNodeEntity{}).Where("project_id = ? AND id IN ?", projectID, []uuid.UUID{edge.SourceID, edge.TargetID}).Count(&count).Error; err != nil {
+			return err
+		}
+		if count != 2 {
+			return gorm.ErrRecordNotFound
+		}
+		if err := tx.Create(edge).Error; err != nil {
+			return err
+		}
+		event = GraphEventEntity{ProjectID: projectID, EdgesID: UUIDArray{edge.ID}}
+		if err := tx.Create(&event).Error; err != nil {
+			return err
+		}
+		event.Edges = []GraphEdgeEntity{*edge}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &event, nil
+}
+
 func (r *GraphRepository) UpdateNodePosition(ctx context.Context, projectID, nodeID uuid.UUID, positionX, positionY float64) (*GraphEventEntity, error) {
 	var event GraphEventEntity
 	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
@@ -145,6 +174,48 @@ func (r *GraphRepository) UpdateNodePosition(ctx context.Context, projectID, nod
 			return err
 		}
 		event.Nodes = []GraphNodeEntity{node}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &event, nil
+}
+
+func (r *GraphRepository) DeleteNode(ctx context.Context, projectID, nodeID uuid.UUID) (*GraphEventEntity, error) {
+	event := GraphEventEntity{ProjectID: projectID, DeletedNodesID: UUIDArray{nodeID}}
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		result := tx.Where("id = ? AND project_id = ?", nodeID, projectID).Delete(&GraphNodeEntity{})
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected == 0 {
+			return gorm.ErrRecordNotFound
+		}
+		if err := tx.Create(&event).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &event, nil
+}
+
+func (r *GraphRepository) DeleteEdge(ctx context.Context, projectID, edgeID uuid.UUID) (*GraphEventEntity, error) {
+	event := GraphEventEntity{ProjectID: projectID, DeletedEdgesID: UUIDArray{edgeID}}
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		result := tx.Where("id = ?", edgeID).Delete(&GraphEdgeEntity{})
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected == 0 {
+			return gorm.ErrRecordNotFound
+		}
+		if err := tx.Create(&event).Error; err != nil {
+			return err
+		}
 		return nil
 	})
 	if err != nil {

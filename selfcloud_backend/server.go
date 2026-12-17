@@ -54,7 +54,7 @@ func Run(ctx context.Context) error {
 	// Apply middlewares
 	httpServer = services.AuthenticationService.Middleware(httpServer)
 	httpServer = services.FrontendService.Middleware(httpServer)
-	httpServer = CorsMiddleware(httpServer)
+	httpServer = CorsMiddleware(httpServer, cfg.CorsAllowedOrigins...)
 
 	// Terminate TLS at a trusted local reverse proxy before exposing the API.
 	address := net.JoinHostPort(cfg.ListenHost, strconv.Itoa(cfg.Port))

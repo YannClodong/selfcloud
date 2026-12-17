@@ -16,6 +16,12 @@ type Handler interface {
 	//
 	// POST /api/projects/{projectId}/cloudfunctions
 	CreateCloudFunction(ctx context.Context, req *CreateCloudFunction, params CreateCloudFunctionParams) (CreateCloudFunctionRes, error)
+	// CreateGraphEdge implements createGraphEdge operation.
+	//
+	// Connect two graph node handles.
+	//
+	// POST /api/projects/{projectId}/graph/edges
+	CreateGraphEdge(ctx context.Context, req *CreateGraphEdgeReq, params CreateGraphEdgeParams) (CreateGraphEdgeRes, error)
 	// CreateGraphNode implements createGraphNode operation.
 	//
 	// Create a new node in the project graph.
@@ -30,6 +36,16 @@ type Handler interface {
 	//
 	// POST /api/projects
 	CreateProject(ctx context.Context, req *CreateProject) (CreateProjectRes, error)
+	// DeleteGraphEdge implements deleteGraphEdge operation.
+	//
+	// DELETE /api/projects/{projectId}/graph/edges/{edgeId}
+	DeleteGraphEdge(ctx context.Context, params DeleteGraphEdgeParams) (DeleteGraphEdgeRes, error)
+	// DeleteGraphNode implements deleteGraphNode operation.
+	//
+	// Delete a graph node.
+	//
+	// DELETE /api/projects/{projectId}/graph/nodes/{nodeId}
+	DeleteGraphNode(ctx context.Context, params DeleteGraphNodeParams) (DeleteGraphNodeRes, error)
 	// DeleteProject implements deleteProject operation.
 	//
 	// DELETE /api/projects/{projectId}

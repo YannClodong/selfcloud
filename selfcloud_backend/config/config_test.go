@@ -36,13 +36,20 @@ func TestListenHostConfiguration(t *testing.T) {
 	if cfg.ListenHost != "127.0.0.1" {
 		t.Fatalf("default listen host = %q, want 127.0.0.1", cfg.ListenHost)
 	}
+	if len(cfg.CorsAllowedOrigins) != 1 || cfg.CorsAllowedOrigins[0] != "http://localhost:5173" {
+		t.Fatalf("default CORS origins = %v", cfg.CorsAllowedOrigins)
+	}
 
 	t.Setenv("SELFCLOUD_LISTEN_HOST", "0.0.0.0")
+	viper.Set("cors_allowed_origins", []string{"http://localhost:5173", "http://localhost:5174"})
 	cfg, err = GetConfig(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
 	if cfg.ListenHost != "0.0.0.0" {
 		t.Fatalf("configured listen host = %q, want 0.0.0.0", cfg.ListenHost)
+	}
+	if len(cfg.CorsAllowedOrigins) != 2 || cfg.CorsAllowedOrigins[1] != "http://localhost:5174" {
+		t.Fatalf("configured CORS origins = %v", cfg.CorsAllowedOrigins)
 	}
 }

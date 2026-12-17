@@ -27,6 +27,15 @@ func (UnimplementedHandler) CreateCloudFunction(ctx context.Context, req *Create
 	return r, ht.ErrNotImplemented
 }
 
+// CreateGraphEdge implements createGraphEdge operation.
+//
+// Connect two graph node handles.
+//
+// POST /api/projects/{projectId}/graph/edges
+func (UnimplementedHandler) CreateGraphEdge(ctx context.Context, req *CreateGraphEdgeReq, params CreateGraphEdgeParams) (r CreateGraphEdgeRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // CreateGraphNode implements createGraphNode operation.
 //
 // Create a new node in the project graph.
@@ -47,6 +56,22 @@ func (UnimplementedHandler) CreateOrganization(ctx context.Context, req *CreateO
 //
 // POST /api/projects
 func (UnimplementedHandler) CreateProject(ctx context.Context, req *CreateProject) (r CreateProjectRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteGraphEdge implements deleteGraphEdge operation.
+//
+// DELETE /api/projects/{projectId}/graph/edges/{edgeId}
+func (UnimplementedHandler) DeleteGraphEdge(ctx context.Context, params DeleteGraphEdgeParams) (r DeleteGraphEdgeRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteGraphNode implements deleteGraphNode operation.
+//
+// Delete a graph node.
+//
+// DELETE /api/projects/{projectId}/graph/nodes/{nodeId}
+func (UnimplementedHandler) DeleteGraphNode(ctx context.Context, params DeleteGraphNodeParams) (r DeleteGraphNodeRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

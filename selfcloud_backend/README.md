@@ -70,6 +70,11 @@ backend is reachable from Windows at <http://localhost:3000>. Docker publishes
 the port on the host's loopback interface only. Restart the backend after
 changing its configuration.
 
+`cors_allowed_origins` lists the exact frontend origins allowed to send
+credentialed requests. It defaults to `http://localhost:5173`; the development
+configuration also permits `http://localhost:5174` for forwarded ports. Add
+the frontend's exact origin when using a different port.
+
 In another terminal, run `npm ci` and `npm run dev` from `frontend`. The
 backend, frontend and Keycloak ports are forwarded to localhost. Keycloak may
 take a short time to start; wait for its console before starting the backend.

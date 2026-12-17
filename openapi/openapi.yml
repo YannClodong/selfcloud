@@ -26,6 +26,10 @@ paths:
     $ref: "./paths/api@projects@{projectId}/graph@nodes.yml"
   /api/projects/{projectId}/graph/nodes/{nodeId}:
     $ref: "./paths/api@projects@{projectId}/graph@nodes@{nodeId}.yml"
+  /api/projects/{projectId}/graph/edges:
+    $ref: "./paths/api@projects@{projectId}/graph@edges.yml"
+  /api/projects/{projectId}/graph/edges/{edgeId}:
+    $ref: "./paths/api@projects@{projectId}/graph@edges@{edgeId}.yml"
   /api/projects/{projectId}/graph/events:
     $ref: "./paths/api@projects@{projectId}/graph@events.yml"
   /api/users:

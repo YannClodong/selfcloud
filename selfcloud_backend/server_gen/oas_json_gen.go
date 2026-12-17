@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/validate"
 )
 
@@ -603,6 +604,305 @@ func (s *CreateCloudFunction) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CreateCloudFunction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateGraphEdgeBadRequest as json.
+func (s *CreateGraphEdgeBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CreateGraphEdgeBadRequest from json.
+func (s *CreateGraphEdgeBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateGraphEdgeBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CreateGraphEdgeBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateGraphEdgeBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateGraphEdgeBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateGraphEdgeNotFound as json.
+func (s *CreateGraphEdgeNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CreateGraphEdgeNotFound from json.
+func (s *CreateGraphEdgeNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateGraphEdgeNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CreateGraphEdgeNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateGraphEdgeNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateGraphEdgeNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateGraphEdgeReq) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateGraphEdgeReq) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("source")
+		json.EncodeUUID(e, s.Source)
+	}
+	{
+		e.FieldStart("sourceHandle")
+		s.SourceHandle.Encode(e)
+	}
+	{
+		e.FieldStart("target")
+		json.EncodeUUID(e, s.Target)
+	}
+	{
+		e.FieldStart("targetHandle")
+		s.TargetHandle.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfCreateGraphEdgeReq = [4]string{
+	0: "source",
+	1: "sourceHandle",
+	2: "target",
+	3: "targetHandle",
+}
+
+// Decode decodes CreateGraphEdgeReq from json.
+func (s *CreateGraphEdgeReq) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateGraphEdgeReq to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "source":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.Source = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"source\"")
+			}
+		case "sourceHandle":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.SourceHandle.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sourceHandle\"")
+			}
+		case "target":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.Target = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"target\"")
+			}
+		case "targetHandle":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.TargetHandle.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"targetHandle\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateGraphEdgeReq")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateGraphEdgeReq) {
+					name = jsonFieldsNameOfCreateGraphEdgeReq[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateGraphEdgeReq) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateGraphEdgeReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateGraphEdgeReqSourceHandle as json.
+func (s CreateGraphEdgeReqSourceHandle) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreateGraphEdgeReqSourceHandle from json.
+func (s *CreateGraphEdgeReqSourceHandle) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateGraphEdgeReqSourceHandle to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreateGraphEdgeReqSourceHandle(v) {
+	case CreateGraphEdgeReqSourceHandleOut1:
+		*s = CreateGraphEdgeReqSourceHandleOut1
+	case CreateGraphEdgeReqSourceHandleOut2:
+		*s = CreateGraphEdgeReqSourceHandleOut2
+	default:
+		*s = CreateGraphEdgeReqSourceHandle(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreateGraphEdgeReqSourceHandle) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateGraphEdgeReqSourceHandle) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateGraphEdgeReqTargetHandle as json.
+func (s CreateGraphEdgeReqTargetHandle) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreateGraphEdgeReqTargetHandle from json.
+func (s *CreateGraphEdgeReqTargetHandle) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateGraphEdgeReqTargetHandle to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreateGraphEdgeReqTargetHandle(v) {
+	case CreateGraphEdgeReqTargetHandleIn1:
+		*s = CreateGraphEdgeReqTargetHandleIn1
+	case CreateGraphEdgeReqTargetHandleIn2:
+		*s = CreateGraphEdgeReqTargetHandleIn2
+	default:
+		*s = CreateGraphEdgeReqTargetHandle(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreateGraphEdgeReqTargetHandle) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateGraphEdgeReqTargetHandle) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -1280,6 +1580,158 @@ func (s *CreateProjectNotFound) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CreateProjectNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DeleteGraphEdgeBadRequest as json.
+func (s *DeleteGraphEdgeBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes DeleteGraphEdgeBadRequest from json.
+func (s *DeleteGraphEdgeBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteGraphEdgeBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = DeleteGraphEdgeBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteGraphEdgeBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteGraphEdgeBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DeleteGraphEdgeNotFound as json.
+func (s *DeleteGraphEdgeNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes DeleteGraphEdgeNotFound from json.
+func (s *DeleteGraphEdgeNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteGraphEdgeNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = DeleteGraphEdgeNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteGraphEdgeNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteGraphEdgeNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DeleteGraphNodeBadRequest as json.
+func (s *DeleteGraphNodeBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes DeleteGraphNodeBadRequest from json.
+func (s *DeleteGraphNodeBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteGraphNodeBadRequest to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = DeleteGraphNodeBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteGraphNodeBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteGraphNodeBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes DeleteGraphNodeNotFound as json.
+func (s *DeleteGraphNodeNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*SelfcloudError)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes DeleteGraphNodeNotFound from json.
+func (s *DeleteGraphNodeNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode DeleteGraphNodeNotFound to nil")
+	}
+	var unwrapped SelfcloudError
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = DeleteGraphNodeNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *DeleteGraphNodeNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *DeleteGraphNodeNotFound) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

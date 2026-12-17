@@ -117,3 +117,74 @@ func TestUpdateGraphNodePosition(t *testing.T) {
 		})
 	}
 }
+
+type edgeTestGraph struct {
+	database_graph.IGraphRepository
+	called    bool
+	projectID uuid.UUID
+	edge      database_graph.GraphEdgeEntity
+	err       error
+}
+
+func (graph *edgeTestGraph) CreateEdge(_ context.Context, projectID uuid.UUID, edge *database_graph.GraphEdgeEntity) (*database_graph.GraphEventEntity, error) {
+	graph.called = true
+	graph.projectID, graph.edge = projectID, *edge
+	if graph.err != nil {
+		return nil, graph.err
+	}
+	return &database_graph.GraphEventEntity{CreatedAt: time.Now(), Edges: []database_graph.GraphEdgeEntity{*edge}}, nil
+}
+
+func TestCreateGraphEdge(t *testing.T) {
+	projectID, sourceID, targetID := uuid.New(), uuid.New(), uuid.New()
+	authError := errors.New("authentication error")
+	permissionError := errors.New("permission error")
+	databaseError := errors.New("database error")
+	tests := []struct {
+		name          string
+		authError     error
+		allowed       bool
+		permissionErr error
+		graphError    error
+		wantError     error
+		wantNotFound  bool
+		wantCalled    bool
+	}{
+		{name: "unauthenticated", authError: authError, wantError: authError},
+		{name: "permission error", permissionErr: permissionError, wantError: permissionError},
+		{name: "not authorized", wantNotFound: true},
+		{name: "node missing", allowed: true, graphError: gorm.ErrRecordNotFound, wantNotFound: true, wantCalled: true},
+		{name: "database error", allowed: true, graphError: databaseError, wantError: databaseError, wantCalled: true},
+		{name: "success", allowed: true, wantCalled: true},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			graph := &edgeTestGraph{err: test.graphError}
+			handler := ServerHandler{Services: &services.Services{
+				AuthenticationService: positionTestAuth{err: test.authError},
+				Repositories: &database.Repositories{
+					UserProjectHabilitationRepository: positionTestHabilitation{allowed: test.allowed, err: test.permissionErr},
+					GraphRepository:                   graph,
+				},
+			}}
+			request := &server_gen.CreateGraphEdgeReq{Source: sourceID, SourceHandle: server_gen.CreateGraphEdgeReqSourceHandleOut2, Target: targetID, TargetHandle: server_gen.CreateGraphEdgeReqTargetHandleIn1}
+			response, err := handler.CreateGraphEdge(t.Context(), request, server_gen.CreateGraphEdgeParams{ProjectId: projectID})
+			if !errors.Is(err, test.wantError) || graph.called != test.wantCalled {
+				t.Fatalf("error=%v, repository called=%t", err, graph.called)
+			}
+			if test.wantCalled && (graph.projectID != projectID || graph.edge.SourceID != sourceID || graph.edge.TargetID != targetID || graph.edge.SourceHandle != "out-2" || graph.edge.TargetHandle != "in-1") {
+				t.Fatalf("unexpected edge arguments: %+v", graph)
+			}
+			if test.wantNotFound {
+				if _, ok := response.(*server_gen.CreateGraphEdgeNotFound); !ok {
+					t.Fatalf("expected not found response, got %T", response)
+				}
+			} else if test.wantError == nil {
+				event, ok := response.(*server_gen.GraphEvent)
+				if !ok || len(event.Edges) != 1 || event.Edges[0].SourceHandle != "out-2" || event.Edges[0].TargetHandle != "in-1" {
+					t.Fatalf("unexpected success response: %+v", response)
+				}
+			}
+		})
+	}
+}

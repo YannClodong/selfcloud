@@ -321,6 +321,67 @@ export type UpdateGraphNodePositionVariables = {
     body: UpdateGraphNodePositionBody;
 };
 
+export type DeleteGraphNodeResult = Graph_Event;
+
+export type DeleteGraphNodePath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+    /**
+     * @format uuid
+     */
+    nodeId: string;
+};
+
+export type DeleteGraphNodeVariables = {
+    path: DeleteGraphNodePath;
+};
+
+export type CreateGraphEdgeResult = Graph_Event;
+
+export type CreateGraphEdgePath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+};
+
+export type CreateGraphEdgeBody = {
+    /**
+     * @format uuid
+     */
+    source: string;
+    sourceHandle: "out-1" | "out-2";
+    /**
+     * @format uuid
+     */
+    target: string;
+    targetHandle: "in-1" | "in-2";
+};
+
+export type CreateGraphEdgeVariables = {
+    path: CreateGraphEdgePath;
+    body: CreateGraphEdgeBody;
+};
+
+export type DeleteGraphEdgeResult = Graph_Event;
+
+export type DeleteGraphEdgePath = {
+    /**
+     * @format uuid
+     */
+    projectId: string;
+    /**
+     * @format uuid
+     */
+    edgeId: string;
+};
+
+export type DeleteGraphEdgeVariables = {
+    path: DeleteGraphEdgePath;
+};
+
 export type GetGraphEventsResult = Graph_Event[];
 
 export type GetGraphEventsPath = {
@@ -485,6 +546,25 @@ export type Ops = {
         };
         result: UpdateGraphNodePositionResult;
     };
+    deleteGraphNode: {
+        args: {
+            path: DeleteGraphNodePath;
+        };
+        result: DeleteGraphNodeResult;
+    };
+    createGraphEdge: {
+        args: {
+            path: CreateGraphEdgePath;
+            body: CreateGraphEdgeBody;
+        };
+        result: CreateGraphEdgeResult;
+    };
+    deleteGraphEdge: {
+        args: {
+            path: DeleteGraphEdgePath;
+        };
+        result: DeleteGraphEdgeResult;
+    };
     getGraphEvents: {
         args: {
             path: GetGraphEventsPath;
@@ -540,6 +620,9 @@ export const OPERATIONS = {
     getGraph: { id: "getGraph", method: "GET", path: "/api/projects/{projectId}/graph", params: [{ name: "projectId", in: "path" }] },
     createGraphNode: { id: "createGraphNode", method: "POST", path: "/api/projects/{projectId}/graph/nodes", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
     updateGraphNodePosition: { id: "updateGraphNodePosition", method: "PUT", path: "/api/projects/{projectId}/graph/nodes/{nodeId}", params: [{ name: "projectId", in: "path" }, { name: "nodeId", in: "path" }], body: { contentType: "application/json" } },
+    deleteGraphNode: { id: "deleteGraphNode", method: "DELETE", path: "/api/projects/{projectId}/graph/nodes/{nodeId}", params: [{ name: "projectId", in: "path" }, { name: "nodeId", in: "path" }] },
+    createGraphEdge: { id: "createGraphEdge", method: "POST", path: "/api/projects/{projectId}/graph/edges", params: [{ name: "projectId", in: "path" }], body: { contentType: "application/json" } },
+    deleteGraphEdge: { id: "deleteGraphEdge", method: "DELETE", path: "/api/projects/{projectId}/graph/edges/{edgeId}", params: [{ name: "projectId", in: "path" }, { name: "edgeId", in: "path" }] },
     getGraphEvents: { id: "getGraphEvents", method: "GET", path: "/api/projects/{projectId}/graph/events", params: [{ name: "projectId", in: "path" }, { name: "since", in: "query" }] },
     listUsers: { id: "listUsers", method: "GET", path: "/api/users", params: [{ name: "has_org", in: "query" }, { name: "q", in: "query" }] },
     getUserById: { id: "getUserById", method: "GET", path: "/api/users/{userId}", params: [{ name: "userId", in: "path" }] },
@@ -2119,4 +2202,4 @@ export function createClient<
 export const client = createClient<Ops, OperationId, OperationPath, string>(OPERATIONS, { serverUrl: "http://localhost:3000", clientHeader: "redocly-client-generator" });
 
 export const { configure, use } = client;
-export const { listOrganizations, createOrganization, getOrganizationById, listProjects, createProject, getProjectById, deleteProject, getProjectUsers, addUserToProject, removeUserFromProject, listCloudFunctions, createCloudFunction, getGraph, createGraphNode, updateGraphNodePosition, getGraphEvents, listUsers, getUserById, getUserOrganization, setUserOrganization } = client;
+export const { listOrganizations, createOrganization, getOrganizationById, listProjects, createProject, getProjectById, deleteProject, getProjectUsers, addUserToProject, removeUserFromProject, listCloudFunctions, createCloudFunction, getGraph, createGraphNode, updateGraphNodePosition, deleteGraphNode, createGraphEdge, deleteGraphEdge, getGraphEvents, listUsers, getUserById, getUserOrganization, setUserOrganization } = client;

@@ -2,6 +2,7 @@ port: 3000
 listen_host: "0.0.0.0"
 postgresql_dsn: "host=postgres port=5432 user=selfcloud dbname=selfcloud sslmode=disable"
 frontend: frontend/build/client
+cors_allowed_origins: ["http://localhost:5173", "http://localhost:5174"]
 debug: true
 oidc:
   issuer_url: "http://localhost:8080/realms/selfcloud"

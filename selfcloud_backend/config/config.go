@@ -18,6 +18,7 @@ type SelfcloudConfig struct {
 	Port        int
 
 	FrontendStaticPath string
+	CorsAllowedOrigins []string
 
 	Debug bool
 
@@ -28,6 +29,7 @@ func GetConfig(context context.Context) (*SelfcloudConfig, error) {
 	viper.SetEnvPrefix("selfcloud")
 	viper.AutomaticEnv()
 	viper.SetDefault("listen_host", "127.0.0.1")
+	viper.SetDefault("cors_allowed_origins", []string{"http://localhost:5173"})
 
 	key, err := base64.StdEncoding.DecodeString(viper.GetString("cookie_key"))
 	if err != nil || len(key) != 32 {
@@ -48,5 +50,6 @@ func GetConfig(context context.Context) (*SelfcloudConfig, error) {
 		Scopes:             NewScopesConfig(),
 		Debug:              viper.GetBool("debug"),
 		FrontendStaticPath: utils.CoalesceString("frontend", utils.Ptr(viper.GetString("frontend"))),
+		CorsAllowedOrigins: viper.GetStringSlice("cors_allowed_origins"),
 	}, nil
 }

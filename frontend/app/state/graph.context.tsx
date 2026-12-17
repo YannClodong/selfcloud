@@ -1,5 +1,5 @@
 import { createContext, useState, useRef, useEffect, useContext } from "react";
-import { client, type Create_GraphNode, type Graph_Event } from "~/services/api";
+import { client, type Create_GraphNode, type CreateGraphEdgeBody, type Graph_Event } from "~/services/api";
 import type { GraphState } from "~/services/graph_service";
 
 const fullRefreshInterval = 1000;
@@ -32,6 +32,34 @@ export class GraphActionUpdateNodePosition implements GraphAction {
     }
 }
 
+export class GraphActionCreateEdge implements GraphAction {
+    constructor(private edge: CreateGraphEdgeBody) {}
+
+    async HttpRequest(projectId: string): Promise<Graph_Event> {
+        return client.createGraphEdge({ path: { projectId }, body: this.edge });
+    }
+}
+
+export class GraphActionDeleteNode implements GraphAction {
+    constructor(private nodeId: string) {}
+
+    async HttpRequest(projectId: string): Promise<Graph_Event> {
+        return client.deleteGraphNode({
+            path: { projectId, nodeId: this.nodeId }
+        })
+    }
+}
+
+export class GraphActionDeleteEdge implements GraphAction {
+    constructor(private edgeId: string) {}
+
+    async HttpRequest(projectId: string): Promise<Graph_Event> {
+        return client.deleteGraphEdge({
+            path: { projectId, edgeId: this.edgeId }
+        });
+    }
+}
+
 export type GraphActionEmitter = (action: GraphAction) => void;
 
 export const GraphContext = createContext<[GraphState, GraphActionEmitter]>([{ nodes: {}, edges: {} }, (_: GraphAction) => { }]);
@@ -55,6 +83,7 @@ export function applyGraphEvent(state: GraphState, event: Graph_Event): GraphSta
 
 export function GraphController({ projectId, children }: { projectId: string, children: React.ReactNode }) {
     const [graphState, setGraphState] = useState<GraphState>({ nodes: {}, edges: {} });
+    const [actionError, setActionError] = useState(false);
     const refreshRef = useRef<(() => Promise<void>) | null>(null);
     const requestVersion = useRef(0);
     const projectVersion = useRef(0);
@@ -103,6 +132,7 @@ export function GraphController({ projectId, children }: { projectId: string, ch
 
     const applyAction = async (action: GraphAction) => {
         const project = projectVersion.current;
+        setActionError(false);
         if (action instanceof GraphActionUpdateNodePosition) {
             const position = { positionX: action.positionX, positionY: action.positionY };
             pendingPositions.current.set(action.nodeId, position);
@@ -125,6 +155,7 @@ export function GraphController({ projectId, children }: { projectId: string, ch
                 } catch (error) {
                     console.error(error);
                     if (project === projectVersion.current && pendingPositions.current.get(action.nodeId) === position) {
+                        setActionError(true);
                         pendingPositions.current.delete(action.nodeId);
                         requestVersion.current++;
                         await refreshRef.current?.().catch(console.error);
@@ -144,12 +175,14 @@ export function GraphController({ projectId, children }: { projectId: string, ch
             await refreshRef.current?.();
         } catch (error) {
             console.error(error);
+            if (project === projectVersion.current) setActionError(true);
         }
     };
 
     return (
         <GraphContext.Provider value={[graphState, applyAction]}>
             {children}
+            {actionError && <p role="alert" className="text-red-700">Could not synchronize the graph. Please try again.</p>}
         </GraphContext.Provider>
     );
 }

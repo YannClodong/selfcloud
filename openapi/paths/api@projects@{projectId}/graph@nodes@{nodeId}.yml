@@ -47,3 +47,39 @@ put:
         application/json:
           schema:
             $ref: "../../components/schemas/SelfcloudError.yml"
+
+delete:
+  operationId: deleteGraphNode
+  summary: Delete a graph node
+  parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: nodeId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    '200':
+      description: Node deleted
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/Graph_Event.yml"
+    '400':
+      description: Invalid project ID or node ID
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"
+    '404':
+      description: Project or node not found
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/SelfcloudError.yml"

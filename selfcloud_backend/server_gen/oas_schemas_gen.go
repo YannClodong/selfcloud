@@ -4,6 +4,7 @@ package server_gen
 
 import (
 	"github.com/go-faster/errors"
+	"github.com/google/uuid"
 )
 
 type AddUserToProjectBadRequest SelfcloudError
@@ -118,6 +119,143 @@ func (s *CreateCloudFunction) SetName(val string) {
 // SetDescription sets the value of Description.
 func (s *CreateCloudFunction) SetDescription(val OptString) {
 	s.Description = val
+}
+
+type CreateGraphEdgeBadRequest SelfcloudError
+
+func (*CreateGraphEdgeBadRequest) createGraphEdgeRes() {}
+
+type CreateGraphEdgeNotFound SelfcloudError
+
+func (*CreateGraphEdgeNotFound) createGraphEdgeRes() {}
+
+type CreateGraphEdgeReq struct {
+	Source       uuid.UUID                      `json:"source"`
+	SourceHandle CreateGraphEdgeReqSourceHandle `json:"sourceHandle"`
+	Target       uuid.UUID                      `json:"target"`
+	TargetHandle CreateGraphEdgeReqTargetHandle `json:"targetHandle"`
+}
+
+// GetSource returns the value of Source.
+func (s *CreateGraphEdgeReq) GetSource() uuid.UUID {
+	return s.Source
+}
+
+// GetSourceHandle returns the value of SourceHandle.
+func (s *CreateGraphEdgeReq) GetSourceHandle() CreateGraphEdgeReqSourceHandle {
+	return s.SourceHandle
+}
+
+// GetTarget returns the value of Target.
+func (s *CreateGraphEdgeReq) GetTarget() uuid.UUID {
+	return s.Target
+}
+
+// GetTargetHandle returns the value of TargetHandle.
+func (s *CreateGraphEdgeReq) GetTargetHandle() CreateGraphEdgeReqTargetHandle {
+	return s.TargetHandle
+}
+
+// SetSource sets the value of Source.
+func (s *CreateGraphEdgeReq) SetSource(val uuid.UUID) {
+	s.Source = val
+}
+
+// SetSourceHandle sets the value of SourceHandle.
+func (s *CreateGraphEdgeReq) SetSourceHandle(val CreateGraphEdgeReqSourceHandle) {
+	s.SourceHandle = val
+}
+
+// SetTarget sets the value of Target.
+func (s *CreateGraphEdgeReq) SetTarget(val uuid.UUID) {
+	s.Target = val
+}
+
+// SetTargetHandle sets the value of TargetHandle.
+func (s *CreateGraphEdgeReq) SetTargetHandle(val CreateGraphEdgeReqTargetHandle) {
+	s.TargetHandle = val
+}
+
+type CreateGraphEdgeReqSourceHandle string
+
+const (
+	CreateGraphEdgeReqSourceHandleOut1 CreateGraphEdgeReqSourceHandle = "out-1"
+	CreateGraphEdgeReqSourceHandleOut2 CreateGraphEdgeReqSourceHandle = "out-2"
+)
+
+// AllValues returns all CreateGraphEdgeReqSourceHandle values.
+func (CreateGraphEdgeReqSourceHandle) AllValues() []CreateGraphEdgeReqSourceHandle {
+	return []CreateGraphEdgeReqSourceHandle{
+		CreateGraphEdgeReqSourceHandleOut1,
+		CreateGraphEdgeReqSourceHandleOut2,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateGraphEdgeReqSourceHandle) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateGraphEdgeReqSourceHandleOut1:
+		return []byte(s), nil
+	case CreateGraphEdgeReqSourceHandleOut2:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateGraphEdgeReqSourceHandle) UnmarshalText(data []byte) error {
+	switch CreateGraphEdgeReqSourceHandle(data) {
+	case CreateGraphEdgeReqSourceHandleOut1:
+		*s = CreateGraphEdgeReqSourceHandleOut1
+		return nil
+	case CreateGraphEdgeReqSourceHandleOut2:
+		*s = CreateGraphEdgeReqSourceHandleOut2
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type CreateGraphEdgeReqTargetHandle string
+
+const (
+	CreateGraphEdgeReqTargetHandleIn1 CreateGraphEdgeReqTargetHandle = "in-1"
+	CreateGraphEdgeReqTargetHandleIn2 CreateGraphEdgeReqTargetHandle = "in-2"
+)
+
+// AllValues returns all CreateGraphEdgeReqTargetHandle values.
+func (CreateGraphEdgeReqTargetHandle) AllValues() []CreateGraphEdgeReqTargetHandle {
+	return []CreateGraphEdgeReqTargetHandle{
+		CreateGraphEdgeReqTargetHandleIn1,
+		CreateGraphEdgeReqTargetHandleIn2,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateGraphEdgeReqTargetHandle) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateGraphEdgeReqTargetHandleIn1:
+		return []byte(s), nil
+	case CreateGraphEdgeReqTargetHandleIn2:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateGraphEdgeReqTargetHandle) UnmarshalText(data []byte) error {
+	switch CreateGraphEdgeReqTargetHandle(data) {
+	case CreateGraphEdgeReqTargetHandleIn1:
+		*s = CreateGraphEdgeReqTargetHandleIn1
+		return nil
+	case CreateGraphEdgeReqTargetHandleIn2:
+		*s = CreateGraphEdgeReqTargetHandleIn2
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/Create_GraphNode
@@ -251,6 +389,22 @@ func (*CreateProjectForbidden) createProjectRes() {}
 type CreateProjectNotFound SelfcloudError
 
 func (*CreateProjectNotFound) createProjectRes() {}
+
+type DeleteGraphEdgeBadRequest SelfcloudError
+
+func (*DeleteGraphEdgeBadRequest) deleteGraphEdgeRes() {}
+
+type DeleteGraphEdgeNotFound SelfcloudError
+
+func (*DeleteGraphEdgeNotFound) deleteGraphEdgeRes() {}
+
+type DeleteGraphNodeBadRequest SelfcloudError
+
+func (*DeleteGraphNodeBadRequest) deleteGraphNodeRes() {}
+
+type DeleteGraphNodeNotFound SelfcloudError
+
+func (*DeleteGraphNodeNotFound) deleteGraphNodeRes() {}
 
 type DeleteProjectBadRequest SelfcloudError
 
@@ -528,7 +682,10 @@ func (s *GraphEvent) SetDeletedNodes(val []string) {
 	s.DeletedNodes = val
 }
 
+func (*GraphEvent) createGraphEdgeRes()         {}
 func (*GraphEvent) createGraphNodeRes()         {}
+func (*GraphEvent) deleteGraphEdgeRes()         {}
+func (*GraphEvent) deleteGraphNodeRes()         {}
 func (*GraphEvent) updateGraphNodePositionRes() {}
 
 // Ref: #/components/schemas/Graph_Node
